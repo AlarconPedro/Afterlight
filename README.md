@@ -56,8 +56,8 @@ Afterlight is free, and every feature stays free. If you enjoy the journey, you 
 
 ### Play together — co-op multiplayer
 Afterlight is built for **co-op on Luna Multiplayer**. Construction sites and kerbals at work are synced, because they
-are rebuilt from each base's saved work queue. The **Afterlight edition of Luna Multiplayer** (separate download,
-coming to the Releases page) adds:
+are rebuilt from each base's saved work queue. The **Afterlight edition of Luna Multiplayer** ([separate download](https://github.com/AlarconPedro/Afterlight/releases/tag/multiplayer-v9.0.1):
+client for every player, ready-to-run servers for Windows, Mac and Linux) adds:
 - **Crew on the same ship**: whoever is on board without piloting can go IVA, walk inside the ship, use the monitors
   and run science, lights and panels. Piloting, staging and engines stay with the pilot.
 - **Shared colonies**: everyone's colonies and buildings are merged by the server instead of overwriting each other.
@@ -118,7 +118,7 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
   comida e oxigênio, recicladores recuperam água e ar, resíduos viram fertilizante. **Painel das colônias** com todas
   as bases de todos os planetas, custos, prazos e simulador de equipe. **Ramo Colonização** na árvore da carreira.
 - **Multiplayer cooperativo**: feito para jogar junto no Luna Multiplayer — canteiros e kerbals trabalhando aparecem
-  para todos. A **edição Afterlight do Luna Multiplayer** (download separado, em breve nas Releases) põe a tripulação
+  para todos. A **edição Afterlight do Luna Multiplayer** ([download separado](https://github.com/AlarconPedro/Afterlight/releases/tag/multiplayer-v9.0.1): cliente para cada jogador e servidor pronto para Windows, Mac e Linux) põe a tripulação
   na mesma nave (IVA, andar por dentro, monitores, ciência), junta as colônias de todos os jogadores e soma fundos,
   ciência e reputação na carreira.
 - **Conforto**: minimapa dos corpos escaneados, IVA mais rápido (11–13 → 38–42 FPS numa estufa, sem diferença visual),
