@@ -1,10 +1,10 @@
 {
     "spec_version": "v1.6",
-    "identifier": "OPM-KSP",
-    "name": "OPM-KSP (O Perfeito ModPack)",
-    "abstract": "Gameplay modpack for interplanetary colonies from scratch: Outer Planets Mod, Kcalbeloh, Cosmic Serenity (Anubis) and Starpunk Cluster linked by wormholes, bases and colonies with Extraplanetary Launchpads, rare metals, Sterling/SSPX/Near Future parts and tools. Graphics mods are only suggested: pick your own.",
+    "identifier": "Afterlight",
+    "name": "Afterlight: Out of the Cradle",
+    "abstract": "Leave the cradle, cross the darkness of a black hole, be guided by Anubis and start again on a new Gaia: a gameplay modpack about building interplanetary colonies from nothing across four star systems linked by wormholes (Kerbol with Outer Planets Mod, Kcalbeloh, Cosmic Serenity and Starpunk Cluster). Graphics mods are only suggested: pick your own.",
     "author": "AlarconPedro",
-    "version": "1.25.5",
+    "version": "1.25.6",
     "ksp_version_min": "1.12.3",
     "ksp_version_max": "1.12.5",
     "license": [
@@ -13,7 +13,9 @@
     ],
     "kind": "metapackage",
     "resources": {
-        "repository": "https://github.com/AlarconPedro/OPM-KSP-Core"
+        "homepage": "https://github.com/AlarconPedro/Afterlight",
+        "repository": "https://github.com/AlarconPedro/Afterlight",
+        "bugtracker": "https://github.com/AlarconPedro/Afterlight/issues"
     },
     "tags": [
         "config",
@@ -21,7 +23,7 @@
     ],
     "depends": [
         {
-            "name": "OPM-KSP-Core"
+            "name": "Afterlight-Core"
         },
         {
             "name": "ModuleManager"
