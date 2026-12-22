@@ -1,0 +1,9 @@
+{
+    "NAME": "OPM-KSP Core",
+    "URL": "https://raw.githubusercontent.com/AlarconPedro/OPM-KSP-Core/main/GameData/OPMIntegracoes/OPM-KSP-Core.version",
+    "DOWNLOAD": "https://github.com/AlarconPedro/OPM-KSP-Core/releases",
+    "VERSION": { "MAJOR": 1, "MINOR": 25, "PATCH": 5, "BUILD": 0 },
+    "KSP_VERSION": { "MAJOR": 1, "MINOR": 12, "PATCH": 5 },
+    "KSP_VERSION_MIN": { "MAJOR": 1, "MINOR": 12, "PATCH": 3 },
+    "KSP_VERSION_MAX": { "MAJOR": 1, "MINOR": 12, "PATCH": 99 }
+}

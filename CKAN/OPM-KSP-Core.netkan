@@ -1,0 +1,66 @@
+{
+    "spec_version": "v1.4",
+    "identifier": "OPM-KSP-Core",
+    "name": "OPM-KSP Core",
+    "abstract": "Gameplay features of the OPM-KSP modpack: base construction queue, OPM panel, rare metals and advanced components, colored resource layers, wormholes and per-system skies. No graphics mods.",
+    "author": "AlarconPedro",
+    "$kref": "#/ckan/github/AlarconPedro/OPM-KSP-Core/asset_match/OPM-KSP-Core-.*\\.zip",
+    "$vref": "#/ckan/ksp-avc/GameData/OPMIntegracoes/OPM-KSP-Core.version",
+    "license": [
+        "GPL-3.0",
+        "CC-BY-NC-SA-4.0"
+    ],
+    "tags": [
+        "plugin",
+        "config",
+        "resources",
+        "parts",
+        "convenience"
+    ],
+    "resources": {
+        "repository": "https://github.com/AlarconPedro/OPM-KSP-Core",
+        "bugtracker": "https://github.com/AlarconPedro/OPM-KSP-Core/issues"
+    },
+    "depends": [
+        {
+            "name": "ModuleManager"
+        },
+        {
+            "name": "Harmony2"
+        },
+        {
+            "name": "KerbalColonies"
+        },
+        {
+            "name": "ExtraPlanetaryLaunchpads"
+        },
+        {
+            "name": "CommunityResourcePack"
+        }
+    ],
+    "recommends": [
+        {
+            "name": "KerbalPlanetaryBaseSystems"
+        },
+        {
+            "name": "Kopernicus"
+        },
+        {
+            "name": "KopernicusExpansionContinueder"
+        },
+        {
+            "name": "TACLS"
+        }
+    ],
+    "install": [
+        {
+            "find": "OPMIntegracoes",
+            "install_to": "GameData"
+        }
+    ],
+    "conflicts": [
+        {
+            "name": "SimpleConstruction"
+        }
+    ]
+}

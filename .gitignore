@@ -1,0 +1,6 @@
+Source/bin/
+Source/obj/
+GameData/OPMIntegracoes/Cache/*.bin
+GameData/OPMIntegracoes/PluginData/
+.DS_Store
+*.zip
