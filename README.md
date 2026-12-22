@@ -1,3 +1,5 @@
+![Afterlight: Out of the Cradle](imagens/afterlight-banner.png)
+
 # Afterlight: Out of the Cradle
 
 *"A planet is the cradle of mind, but one cannot live in a cradle forever."* — Konstantin Tsiolkovsky
