@@ -16,12 +16,14 @@ bring your own visuals (EVE, Scatterer, Parallax…). Not to be confused with *O
   survey overlay and on the scanners.
 - **Rare metal storage** containers for Planetary Base Systems.
 - **Colonies life support** with TAC Life Support (optional), colonization tech tree tweaks.
-- **Wormholes** between the star systems (Kerbol, Kcalbeloh and, if installed, Cosmic Serenity and Starpunk Cluster),
-  and a **sky per star system**.
+- **Wormholes** between four star systems — Kerbol (with Outer Planets Mod), Kcalbeloh, Cosmic Serenity (Anubis) and
+  Starpunk Cluster (Agaea) — and a **sky per star system**.
 - **Mini-map** on flight (scanned bodies), IVA culling and other performance fixes.
 
 ## Install
-With CKAN: install **OPM-KSP** (the whole modpack: planets, bases, parts, tools) or only **OPM-KSP Core**.
+With CKAN: install **OPM-KSP** (the whole modpack in one click: the four star systems, bases, colonies, parts and
+tools) or only **OPM-KSP Core**. Graphics mods (EVE, Scatterer, Parallax, TUFX, Waterfall…) are listed as suggestions:
+add the ones you like for the full experience, or play with the features alone.
 Manual: copy `GameData/OPMIntegracoes` into your KSP `GameData` and install the dependencies listed below.
 
 Required: Module Manager, Harmony 2, Kerbal Colonies, Extraplanetary Launchpads, Community Resource Pack.
@@ -42,4 +44,6 @@ visual que prefere. Fila de obras com prioridade, painel OPM, metal raro e compo
 recursos com cores, depósitos de metal raro, suporte à vida das colônias com o TAC (opcional), buracos de minhoca
 entre os sistemas, céu por sistema, minimapa e otimizações.
 
-Pelo CKAN: instale **OPM-KSP** (pacote completo) ou só **OPM-KSP Core**.
+Pelo CKAN: instale **OPM-KSP** (pacote completo com os quatro sistemas — Kerbol com o OPM, Kcalbeloh, Cosmic
+Serenity e Starpunk Cluster — ligados por buracos de minhoca) ou só **OPM-KSP Core**. Os mods gráficos aparecem como
+sugestões: com eles a experiência é completa; sem eles, fica a funcionalidade, focada em colônias interplanetárias do zero.

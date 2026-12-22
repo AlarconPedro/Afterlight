@@ -2,7 +2,7 @@
     "spec_version": "v1.6",
     "identifier": "OPM-KSP",
     "name": "OPM-KSP (O Perfeito ModPack)",
-    "abstract": "Gameplay modpack: Outer Planets Mod and Kcalbeloh, bases and colonies with Extraplanetary Launchpads, rare metals, wormholes, Sterling/SSPX/Near Future parts, tools. Graphics mods are only suggested, pick your own.",
+    "abstract": "Gameplay modpack for interplanetary colonies from scratch: Outer Planets Mod, Kcalbeloh, Cosmic Serenity (Anubis) and Starpunk Cluster linked by wormholes, bases and colonies with Extraplanetary Launchpads, rare metals, Sterling/SSPX/Near Future parts and tools. Graphics mods are only suggested: pick your own.",
     "author": "AlarconPedro",
     "version": "1.25.5",
     "ksp_version_min": "1.12.3",
@@ -178,6 +178,15 @@
         },
         {
             "name": "KSPBurst-Lite"
+        },
+        {
+            "name": "CosmicSerenity-Core"
+        },
+        {
+            "name": "CosmicSerenity-Anubis"
+        },
+        {
+            "name": "StarpunkCluster"
         }
     ],
     "recommends": [
