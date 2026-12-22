@@ -71,11 +71,11 @@ client for every player, ready-to-run servers for Windows, Mac and Linux) adds:
 - A small, optional "Support Afterlight" link in the main menu (never in flight).
 
 ### What the full CKAN pack brings
-**Afterlight** installs, in one click: the four star systems; Planetary Base Systems, Station Parts Expansion Redux,
-Near Future Spacecraft, Sterling Systems, OPT Spaceplanes, Planetside Exploration Technologies and Stockalike
-Structures parts; KIS/KAS, DeepFreeze, SystemHeat; MechJeb and Kerbal Engineer. **Recommended** (checked by default):
-TAC Life Support and a full IVA set (RasterPropMonitor, ASET, MAS, FreeIva, Reviva…). **Suggested** (your choice):
-EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mods.
+Install **Afterlight** and keep the **recommended** mods checked (CKAN checks them by default): the four star systems;
+Planetary Base Systems, Station Parts Expansion Redux, Near Future Spacecraft, Sterling Systems, OPT Spaceplanes,
+Planetside Exploration Technologies and Stockalike Structures parts; KIS/KAS, DeepFreeze, SystemHeat; MechJeb, Kerbal
+Engineer, TAC Life Support and a full IVA set (RasterPropMonitor, ASET, MAS, FreeIva, Reviva…). **Suggested** (your
+choice): EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mods.
 
 ## Install
 With CKAN: install **Afterlight** and keep the recommended mods checked — that brings the whole pack (the four star
