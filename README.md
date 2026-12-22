@@ -18,20 +18,64 @@ with the features alone.
 Afterlight is free, and every feature stays free. If you enjoy the journey, you can
 [support it on GitHub Sponsors](https://github.com/sponsors/AlarconPedro).
 
-## What it adds
-- **Base construction queue** (Extraplanetary Launchpads + Kerbal Colonies): several works at once with priorities,
-  kerbals split by priority or assigned by hand, scaffolds that merge, day/night/full-time shifts.
-- **Colony panel** (toolbar button): works of every base, even on other planets, with cost and time per work, a crew
-  simulator and the settings of every feature.
-- **Rare metals**: rare metal ore in the ground (same drills as Metal Ore), refined rare metal and *advanced components*
-  that high-tech parts need to be built on bases. Less ore on harder career difficulty (configurable on game creation).
-- **Resource layers**: Metal Ore, rare metals and water (ice) on Kerbol/OPM bodies, each with its own color on the
-  survey overlay and on the scanners.
-- **Rare metal storage** containers for Planetary Base Systems.
-- **Colony life support** with TAC Life Support (optional), colonization tech tree tweaks.
-- **Wormholes** between four star systems — Kerbol (with Outer Planets Mod), Kcalbeloh, Cosmic Serenity (Anubis) and
-  Starpunk Cluster (Agaea) — and a **sky per star system**.
-- **Mini-map** on flight (scanned bodies), IVA culling and other performance fixes.
+## What you will do
+
+### Leave the cradle — four star systems linked by wormholes
+- **Kerbol**, expanded by **Outer Planets Mod** (Sarnus and its rings, Urlum, Neidon, Plock).
+- **Kcalbeloh**, a system around a supermassive black hole — reached through the wormhole at **Sarnus**.
+- **Anubis** (Cosmic Serenity), a pulsar and the worlds it ravaged — reached through the wormhole at **Eeloo**.
+- **Agaea** (Starpunk Cluster), a young star still wrapped in its planet-forming disk — reached through the wormhole at **Jool**.
+- The **sky changes with the star system** you are in, or the one you look at on the map.
+
+### Build bases with what the planet gives you
+- **Mine** the ground: Ore, Metal Ore, **rare metal ore** and **water ice**, each with its own color on the resource
+  overlay and the scanners. Rare metals are scarcer on harder career difficulties (set when you create the game).
+- **Refine**: smelters turn ore into metal and rare metal ore into refined rare metal; workshops turn them into
+  RocketParts and **advanced components**. High-tech parts (cockpits, science, engines, reactors, electronics) need
+  advanced components to be built off-Kerbin; simple parts (tanks, structure) don't.
+- **Build in place, VAB-style**: the base workshop (Planetary Base hub and dome, Extraplanetary Launchpads workshops)
+  opens a part list like the VAB. Pick a part, snap the ghost to a free node, rotate and offset it, confirm — and a
+  **construction site** appears: scaffolding that follows the terrain, crates and tools on the ground, and your kerbals
+  walking around it, picking tools and working, with construction sounds. When the work is done, the part is attached
+  to the base.
+- **Several works at once**, each with a priority. Engineers are split by priority (the best ones go to the most
+  important work), or assigned by hand. Work shifts: day, night or full-time (full-time eats more food and oxygen).
+- **Blueprints**: save a base in the VAB and the workshop builds it piece by piece.
+- **Launch from other worlds** with Extraplanetary Launchpads: build whole ships at your colony's launchpad or
+  orbital dock.
+
+### Keep your colonies alive
+- **Kerbal Colonies** buildings (habitats, greenhouses, mines, factories, launchpads) with a real economy.
+- **Colonists eat, drink and breathe** (TAC Life Support rates): greenhouses make food and oxygen, recyclers recover
+  water and air, waste becomes fertilizer. Run out, and colonists start dying (can be turned off).
+- **Colony panel** (toolbar button): every base on every planet in one window — works, engineers, RocketParts in stock
+  and needed, cost and time of each work, when everything will be ready, and a crew simulator ("what if I had 6
+  engineers?"). Plus the settings of every feature.
+- **Colonization career branch**: seven new tech nodes, from the first outpost to off-world industry, so colonies
+  arrive at the right time in a career.
+
+### Play together — co-op multiplayer
+Afterlight is built for **co-op on Luna Multiplayer**. Construction sites and kerbals at work are synced, because they
+are rebuilt from each base's saved work queue. The **Afterlight edition of Luna Multiplayer** (separate download,
+coming to the Releases page) adds:
+- **Crew on the same ship**: whoever is on board without piloting can go IVA, walk inside the ship, use the monitors
+  and run science, lights and panels. Piloting, staging and engines stay with the pilot.
+- **Shared colonies**: everyone's colonies and buildings are merged by the server instead of overwriting each other.
+- **Shared career**: funds, science and reputation are added up; contracts only move forward.
+
+### Quality of life
+- **Mini-map** of the body you are orbiting (once it has been scanned), with day and night.
+- **Faster IVA**: the outside world is only drawn when you can see it through a window — measured 11–13 → 38–42 FPS
+  inside a base greenhouse, with no visual difference.
+- **762 parts translated** to Brazilian Portuguese (English stays as it was).
+- A small, optional "Support Afterlight" link in the main menu (never in flight).
+
+### What the full CKAN pack brings
+**Afterlight** installs, in one click: the four star systems; Planetary Base Systems, Station Parts Expansion Redux,
+Near Future Spacecraft, Sterling Systems, OPT Spaceplanes, Planetside Exploration Technologies and Stockalike
+Structures parts; KIS/KAS, DeepFreeze, SystemHeat; MechJeb and Kerbal Engineer. **Recommended** (checked by default):
+TAC Life Support and a full IVA set (RasterPropMonitor, ASET, MAS, FreeIva, Reviva…). **Suggested** (your choice):
+EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mods.
 
 ## Install
 With CKAN: install **Afterlight** (the whole modpack in one click: the four star systems, bases, colonies, parts and
@@ -57,11 +101,33 @@ recomece numa nova Gaia. O **Afterlight** é um modpack de jogabilidade para o K
 interplanetárias do zero, em quatro sistemas estelares ligados por buracos de minhoca: Kerbol (com o Outer Planets
 Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
 
-Traz fila de obras com prioridade, painel das colônias, metal raro e componentes avançados, camadas de recursos com
-cores, depósitos de metal raro, suporte à vida das colônias com o TAC (opcional), buracos de minhoca, céu por sistema,
-minimapa e otimizações. **Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
+## O que você vai fazer
+- **Quatro sistemas estelares ligados por buracos de minhoca**: Kerbol com o Outer Planets Mod; Kcalbeloh e o seu
+  buraco negro (pelo buraco de minhoca de Sarnus); Anubis, a pulsar e os mundos que ela devastou (por Eeloo); Agaea,
+  a estrela jovem com o disco onde planetas ainda se formam (por Jool). O céu muda de acordo com o sistema.
+- **Bases com o que o planeta dá**: minere minério, Metal Ore, **minério de metal raro** e **gelo de água** (cada um com
+  sua cor no mapa de recursos e nos scanners). Funda, refine e fabrique RocketParts e **componentes avançados** — peças
+  de alta tecnologia precisam deles para serem construídas fora de Kerbin. Metal raro é mais escasso nas dificuldades
+  maiores da carreira.
+- **Construção no estilo do VAB**: a oficina da base abre uma lista de peças como a do VAB; encaixe o fantasma num nó
+  livre e confirme. Surge um **canteiro de obras** com andaime seguindo o relevo, caixas e ferramentas no chão e os
+  kerbals trabalhando, com sons de obra. Várias obras ao mesmo tempo com prioridade, engenheiros divididos
+  automaticamente ou à mão, turnos diurno, noturno ou integral, e plantas salvas no VAB construídas peça por peça.
+  Com o Extraplanetary Launchpads, lance naves inteiras da sua colônia.
+- **Colônias vivas**: prédios do Kerbal Colonies; colonos comem, bebem e respiram (taxas do TAC), estufas produzem
+  comida e oxigênio, recicladores recuperam água e ar, resíduos viram fertilizante. **Painel das colônias** com todas
+  as bases de todos os planetas, custos, prazos e simulador de equipe. **Ramo Colonização** na árvore da carreira.
+- **Multiplayer cooperativo**: feito para jogar junto no Luna Multiplayer — canteiros e kerbals trabalhando aparecem
+  para todos. A **edição Afterlight do Luna Multiplayer** (download separado, em breve nas Releases) põe a tripulação
+  na mesma nave (IVA, andar por dentro, monitores, ciência), junta as colônias de todos os jogadores e soma fundos,
+  ciência e reputação na carreira.
+- **Conforto**: minimapa dos corpos escaneados, IVA mais rápido (11–13 → 38–42 FPS numa estufa, sem diferença visual),
+  762 peças traduzidas para o português e um link discreto de apoio no menu principal.
 
-Pelo CKAN: instale **Afterlight** (pacote completo) ou só **Afterlight-Core** (as funcionalidades).
+**Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
+
+Pelo CKAN: instale **Afterlight** (pacote completo: os quatro sistemas, peças de bases e estações, ferramentas; TAC e
+IVA recomendados; gráficos sugeridos) ou só **Afterlight-Core** (as funcionalidades).
 
 O Afterlight é gratuito e tudo continua gratuito. Se você curte a jornada, pode
 [apoiar no GitHub Sponsors](https://github.com/sponsors/AlarconPedro).
