@@ -1,0 +1,362 @@
+{
+    "spec_version": "v1.6",
+    "identifier": "Afterlight-Modpack",
+    "name": "Afterlight: Out of the Cradle (full modpack)",
+    "abstract": "Leave the cradle, cross the darkness of a black hole, be guided by Anubis and start again on a new Gaia: a gameplay modpack about building interplanetary colonies from nothing across four star systems linked by wormholes (Kerbol with Outer Planets Mod, Kcalbeloh, Cosmic Serenity and Starpunk Cluster). Graphics mods are only suggested: pick your own.",
+    "author": "AlarconPedro",
+    "version": "1.25.6",
+    "ksp_version_min": "1.12.3",
+    "ksp_version_max": "1.12.5",
+    "license": [
+        "GPL-3.0",
+        "CC-BY-NC-SA-4.0"
+    ],
+    "kind": "metapackage",
+    "resources": {
+        "homepage": "https://github.com/AlarconPedro/Afterlight",
+        "repository": "https://github.com/AlarconPedro/Afterlight",
+        "bugtracker": "https://github.com/AlarconPedro/Afterlight/issues"
+    },
+    "tags": [
+        "config",
+        "convenience"
+    ],
+    "depends": [
+        {
+            "name": "Afterlight"
+        },
+        {
+            "name": "ModuleManager"
+        },
+        {
+            "name": "Harmony2"
+        },
+        {
+            "name": "Kopernicus"
+        },
+        {
+            "name": "OuterPlanetsMod"
+        },
+        {
+            "name": "KcalbelohSystem"
+        },
+        {
+            "name": "KcalbelohSystem-Textures-4k"
+        },
+        {
+            "name": "KopernicusExpansionContinueder"
+        },
+        {
+            "name": "CommunityResourcePack"
+        },
+        {
+            "name": "CommunityCategoryKit"
+        },
+        {
+            "name": "B9PartSwitch"
+        },
+        {
+            "name": "ExtraPlanetaryLaunchpads"
+        },
+        {
+            "name": "KerbalColonies"
+        },
+        {
+            "name": "KerbalColoniesExtraplanetaryLaunchpadsConfig"
+        },
+        {
+            "name": "KerbalColoniesIndustrialProcesses"
+        },
+        {
+            "name": "KerbalPlanetaryBaseSystems"
+        },
+        {
+            "name": "KIS"
+        },
+        {
+            "name": "KAS"
+        },
+        {
+            "name": "SystemHeat"
+        },
+        {
+            "name": "SystemHeat-Converters"
+        },
+        {
+            "name": "SystemHeat-FissionEngines"
+        },
+        {
+            "name": "SystemHeat-Harvesters"
+        },
+        {
+            "name": "HeatControl"
+        },
+        {
+            "name": "SterlingSystemsAgency"
+        },
+        {
+            "name": "SterlingSystemsEngines"
+        },
+        {
+            "name": "SterlingSystemsEnginesFusion"
+        },
+        {
+            "name": "SterlingSystemsEnginesThermalNozzle"
+        },
+        {
+            "name": "SterlingSystemsTankage"
+        },
+        {
+            "name": "SterlingSystemsThermals"
+        },
+        {
+            "name": "SterlingSystemsThermalsPower"
+        },
+        {
+            "name": "SterlingSystemsWorldPower"
+        },
+        {
+            "name": "StationPartsExpansionRedux"
+        },
+        {
+            "name": "NearFutureSpacecraft"
+        },
+        {
+            "name": "PlanetsideExplorationTechnologies"
+        },
+        {
+            "name": "StockalikeStructures"
+        },
+        {
+            "name": "OPTSpacePlaneMain"
+        },
+        {
+            "name": "OPTReconfig"
+        },
+        {
+            "name": "DeepFreeze"
+        },
+        {
+            "name": "BackgroundResourceProcessing"
+        },
+        {
+            "name": "KerbalKonstructs"
+        },
+        {
+            "name": "KerbalStats"
+        },
+        {
+            "name": "KSPCommunityFixes"
+        },
+        {
+            "name": "KSPTextureLoader"
+        },
+        {
+            "name": "ClickThroughBlocker"
+        },
+        {
+            "name": "ToolbarController"
+        },
+        {
+            "name": "PhysicsRangeExtender"
+        },
+        {
+            "name": "CustomPreLaunchChecks"
+        },
+        {
+            "name": "CommunityDeltaVMaps-OPM"
+        },
+        {
+            "name": "REPOSoftTech-Agencies"
+        },
+        {
+            "name": "KerbalEngineerRedux"
+        },
+        {
+            "name": "MechJeb2"
+        },
+        {
+            "name": "MechJebForAll"
+        },
+        {
+            "name": "KSPBurst-Lite"
+        },
+        {
+            "name": "CosmicSerenity-Core"
+        },
+        {
+            "name": "CosmicSerenity-Anubis"
+        },
+        {
+            "name": "StarpunkCluster"
+        }
+    ],
+    "recommends": [
+        {
+            "name": "TACLS"
+        },
+        {
+            "name": "BackgroundResources"
+        },
+        {
+            "name": "RasterPropMonitor"
+        },
+        {
+            "name": "RasterPropMonitor-Core"
+        },
+        {
+            "name": "ASETAgency"
+        },
+        {
+            "name": "ASETAvionics"
+        },
+        {
+            "name": "ASETProps"
+        },
+        {
+            "name": "AvionicsSystems"
+        },
+        {
+            "name": "DE-IVAExtension"
+        },
+        {
+            "name": "FreeIva"
+        },
+        {
+            "name": "HabTechProps"
+        },
+        {
+            "name": "NearFutureProps"
+        },
+        {
+            "name": "ProbeControlRoomRecontrolled"
+        },
+        {
+            "name": "Reviva"
+        },
+        {
+            "name": "StationPartsExpansionRedux-IVAs"
+        },
+        {
+            "name": "VesselView"
+        },
+        {
+            "name": "VesselView-UI-RasterPropMonitor"
+        },
+        {
+            "name": "ThroughTheEyesOfaKerbal"
+        },
+        {
+            "name": "StellarEffects"
+        },
+        {
+            "name": "KcalbelohStellarEffects"
+        }
+    ],
+    "suggests": [
+        {
+            "name": "EnvironmentalVisualEnhancements"
+        },
+        {
+            "name": "Scatterer"
+        },
+        {
+            "name": "Scatterer-config"
+        },
+        {
+            "name": "Scatterer-sunflare"
+        },
+        {
+            "name": "ScattererOPM"
+        },
+        {
+            "name": "ParallaxContinued"
+        },
+        {
+            "name": "ParallaxContinued-Planet-Textures"
+        },
+        {
+            "name": "ParallaxContinued-Scatter-Textures"
+        },
+        {
+            "name": "ParallaxContinued-Terrain-Textures"
+        },
+        {
+            "name": "OuterParallax"
+        },
+        {
+            "name": "OuterParallax-OPM"
+        },
+        {
+            "name": "CommunityTerrainTexturePack"
+        },
+        {
+            "name": "Paraterraforming"
+        },
+        {
+            "name": "Deferred"
+        },
+        {
+            "name": "TUFX"
+        },
+        {
+            "name": "Firefly"
+        },
+        {
+            "name": "PlanetShine"
+        },
+        {
+            "name": "PlanetShine-Config-Default"
+        },
+        {
+            "name": "DistantObject"
+        },
+        {
+            "name": "DistantObject-default"
+        },
+        {
+            "name": "Waterfall"
+        },
+        {
+            "name": "WaterfallRestock"
+        },
+        {
+            "name": "ReStock"
+        },
+        {
+            "name": "ReStockPlus"
+        },
+        {
+            "name": "RealWindows"
+        },
+        {
+            "name": "VaporCones"
+        },
+        {
+            "name": "RocketSoundEnhancement"
+        },
+        {
+            "name": "RocketSoundEnhancement-Config-Default"
+        },
+        {
+            "name": "HUDReplacer"
+        },
+        {
+            "name": "ZTheme"
+        },
+        {
+            "name": "Lonapse"
+        },
+        {
+            "name": "Losket"
+        },
+        {
+            "name": "KSPBurst"
+        }
+    ],
+    "conflicts": [
+        {
+            "name": "SimpleConstruction"
+        }
+    ]
+}

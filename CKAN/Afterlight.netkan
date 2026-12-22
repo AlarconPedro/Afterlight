@@ -1,36 +1,45 @@
 {
-    "spec_version": "v1.6",
+    "spec_version": "v1.4",
     "identifier": "Afterlight",
     "name": "Afterlight: Out of the Cradle",
-    "abstract": "Leave the cradle, cross the darkness of a black hole, be guided by Anubis and start again on a new Gaia: a gameplay modpack about building interplanetary colonies from nothing across four star systems linked by wormholes (Kerbol with Outer Planets Mod, Kcalbeloh, Cosmic Serenity and Starpunk Cluster). Graphics mods are only suggested: pick your own.",
+    "abstract": "Build interplanetary colonies from nothing across four star systems linked by wormholes: mining and rare metals, VAB-style on-site base construction, colonists with life support, a colony panel and co-op multiplayer support. Recommended mods (checked by default) bring the star systems and parts; graphics mods are only suggested.",
     "author": "AlarconPedro",
-    "version": "1.25.6",
-    "ksp_version_min": "1.12.3",
-    "ksp_version_max": "1.12.5",
+    "$kref": "#/ckan/github/AlarconPedro/Afterlight/asset_match/Afterlight-Core-.*\\.zip",
+    "$vref": "#/ckan/ksp-avc/GameData/OPMIntegracoes/Afterlight.version",
     "license": [
         "GPL-3.0",
         "CC-BY-NC-SA-4.0"
     ],
-    "kind": "metapackage",
+    "tags": [
+        "plugin",
+        "config",
+        "resources",
+        "parts",
+        "convenience"
+    ],
     "resources": {
         "homepage": "https://github.com/AlarconPedro/Afterlight",
         "repository": "https://github.com/AlarconPedro/Afterlight",
         "bugtracker": "https://github.com/AlarconPedro/Afterlight/issues"
     },
-    "tags": [
-        "config",
-        "convenience"
-    ],
     "depends": [
-        {
-            "name": "Afterlight-Core"
-        },
         {
             "name": "ModuleManager"
         },
         {
             "name": "Harmony2"
         },
+        {
+            "name": "KerbalColonies"
+        },
+        {
+            "name": "ExtraPlanetaryLaunchpads"
+        },
+        {
+            "name": "CommunityResourcePack"
+        }
+    ],
+    "recommends": [
         {
             "name": "Kopernicus"
         },
@@ -47,19 +56,10 @@
             "name": "KopernicusExpansionContinueder"
         },
         {
-            "name": "CommunityResourcePack"
-        },
-        {
             "name": "CommunityCategoryKit"
         },
         {
             "name": "B9PartSwitch"
-        },
-        {
-            "name": "ExtraPlanetaryLaunchpads"
-        },
-        {
-            "name": "KerbalColonies"
         },
         {
             "name": "KerbalColoniesExtraplanetaryLaunchpadsConfig"
@@ -189,9 +189,7 @@
         },
         {
             "name": "StarpunkCluster"
-        }
-    ],
-    "recommends": [
+        },
         {
             "name": "TACLS"
         },
@@ -251,6 +249,17 @@
         },
         {
             "name": "KcalbelohStellarEffects"
+        }
+    ],
+    "install": [
+        {
+            "find": "OPMIntegracoes",
+            "install_to": "GameData"
+        }
+    ],
+    "conflicts": [
+        {
+            "name": "SimpleConstruction"
         }
     ],
     "suggests": [
@@ -352,11 +361,6 @@
         },
         {
             "name": "KSPBurst"
-        }
-    ],
-    "conflicts": [
-        {
-            "name": "SimpleConstruction"
         }
     ]
 }

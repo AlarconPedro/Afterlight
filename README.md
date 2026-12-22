@@ -78,9 +78,11 @@ TAC Life Support and a full IVA set (RasterPropMonitor, ASET, MAS, FreeIva, Revi
 EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mods.
 
 ## Install
-With CKAN: install **Afterlight** (the whole modpack in one click: the four star systems, bases, colonies, parts and
-tools) or only **Afterlight-Core** (the features, if you pick the other mods yourself). Graphics mods (EVE, Scatterer, Parallax, TUFX, Waterfall…) are listed as suggestions:
-add the ones you like for the full experience, or play with the features alone.
+With CKAN: install **Afterlight** and keep the recommended mods checked — that brings the whole pack (the four star
+systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). Graphics mods (EVE, Scatterer, Parallax,
+TUFX, Waterfall…) are listed as suggestions: add the ones you like for the full experience, or play with the features
+alone. Prefer an exact list? Download `Afterlight-Modpack.ckan` from the Releases page and open it in CKAN
+(File → Install from .ckan).
 Manual: copy `GameData/OPMIntegracoes` into your KSP `GameData` and install the dependencies listed below.
 
 Required: Module Manager, Harmony 2, Kerbal Colonies, Extraplanetary Launchpads, Community Resource Pack.
@@ -126,8 +128,9 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
 
 **Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
 
-Pelo CKAN: instale **Afterlight** (pacote completo: os quatro sistemas, peças de bases e estações, ferramentas; TAC e
-IVA recomendados; gráficos sugeridos) ou só **Afterlight-Core** (as funcionalidades).
+Pelo CKAN: instale **Afterlight** e deixe marcados os mods recomendados — isso traz o pacote completo (os quatro
+sistemas, peças de bases e estações, ferramentas, TAC e IVA); os gráficos aparecem como sugestões. Quer a lista exata?
+Baixe o `Afterlight-Modpack.ckan` nas Releases e abra no CKAN (Arquivo → Instalar de .ckan).
 
 O Afterlight é gratuito e tudo continua gratuito. Se você curte a jornada, pode
 [apoiar no GitHub Sponsors](https://github.com/sponsors/AlarconPedro).
