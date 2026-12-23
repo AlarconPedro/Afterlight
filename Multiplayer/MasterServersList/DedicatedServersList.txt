@@ -1,0 +1,17 @@
+#Here you specify the IP addresses or hostnames of all the dedicated servers followed by ":" and the port.
+#Each master server will look if the server is on this list and tell the clients if it's a dedicated server or not
+#It will appear with a rainbow effect on the browser or with the custom color specified in the DedicatedServerSettings.xml
+#For more information see https://github.com/LunaMultiplayer/LunaMultiplayer/wiki/Dedicated-server
+
+#K-SATS Community Server
+ksp-na.styxnet.xyz:2140
+
+#Cygnus Servers
+abritin.space:8800
+abritin.space:9100
+
+#NozawaGumi Server
+ksp.nozawatec.com:8800
+
+#Next Spaceflight Server
+ksp-na.styxnetworks.co.uk:2183
