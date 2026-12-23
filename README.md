@@ -78,11 +78,19 @@ Engineer, TAC Life Support and a full IVA set (RasterPropMonitor, ASET, MAS, Fre
 choice): EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mods.
 
 ## Install
-With CKAN: install **Afterlight** and keep the recommended mods checked — that brings the whole pack (the four star
-systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). Graphics mods (EVE, Scatterer, Parallax,
-TUFX, Waterfall…) are listed as suggestions: add the ones you like for the full experience, or play with the features
-alone. Prefer an exact list? Download `Afterlight-Modpack.ckan` from the Releases page and open it in CKAN
-(File → Install from .ckan).
+**With CKAN, today:** Afterlight is waiting for approval in the CKAN index, so it does not show up in the search yet.
+Download [`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
+and open it in CKAN with File → Install from .ckan. Keep the recommended mods checked to get the whole pack (the four
+star systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). If CKAN asks for a KSPBurst provider,
+pick **KSPBurst (KSPBurst Compiler)**: choosing KSPBurst-Lite there installs a version that is too old.
+
+**Graphics mods are your choice.** Afterlight only suggests them, but some of the star systems recommend EVE, Scatterer
+and Parallax themselves, so CKAN may show those checked: uncheck them if you don't want them (Parallax alone is over
+3 GB).
+
+Once Afterlight is in the index, you can search for it in CKAN as usual. `Afterlight-Modpack.ckan` (the exact full
+list) also only works from then on.
+
 Manual: copy `GameData/OPMIntegracoes` into your KSP `GameData` and install the dependencies listed below.
 
 Required: Module Manager, Harmony 2, Kerbal Colonies, Extraplanetary Launchpads, Community Resource Pack.
@@ -128,9 +136,17 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
 
 **Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
 
-Pelo CKAN: instale **Afterlight** e deixe marcados os mods recomendados — isso traz o pacote completo (os quatro
-sistemas, peças de bases e estações, ferramentas, TAC e IVA); os gráficos aparecem como sugestões. Quer a lista exata?
-Baixe o `Afterlight-Modpack.ckan` nas Releases e abra no CKAN (Arquivo → Instalar de .ckan).
+**Pelo CKAN, hoje:** o Afterlight aguarda aprovação no índice do CKAN e ainda não aparece na busca. Baixe o
+[`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
+e abra no CKAN em Arquivo → Instalar de .ckan. Deixe marcados os mods recomendados para ter o pacote completo (os
+quatro sistemas, peças de bases e estações, ferramentas, TAC e IVA). Se o CKAN perguntar qual KSPBurst usar, escolha
+**KSPBurst (KSPBurst Compiler)**: o KSPBurst-Lite, nessa pergunta, instala uma versão antiga demais.
+
+**Os gráficos são escolha sua.** O Afterlight só os sugere, mas alguns dos sistemas estelares recomendam EVE, Scatterer
+e Parallax por conta própria, e o CKAN pode mostrá-los marcados: desmarque se não quiser (só o Parallax passa de 3 GB).
+
+Quando o Afterlight entrar no índice, é só procurar por ele no CKAN. O `Afterlight-Modpack.ckan` (a lista exata) também
+só funciona a partir daí.
 
 O Afterlight é gratuito e tudo continua gratuito. Se você curte a jornada, pode
 [apoiar no GitHub Sponsors](https://github.com/sponsors/AlarconPedro).
