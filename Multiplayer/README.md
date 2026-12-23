@@ -17,6 +17,7 @@ All players need the same mods (the Afterlight CKAN pack makes that easy); visua
   official total to everyone.
 
 ## Client (every player)
+With CKAN: open [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan) with File → Install from .ckan. By hand:
 1. Close KSP (1.12.5).
 2. Extract `LMP-OPM-<version>-Cliente.zip` **into the KSP folder** (it has `GameData/LunaMultiplayer` and
    `GameData/000_Harmony`). If you already have LunaMultiplayer, replace it. Don't install LunaMultiplayer from CKAN
@@ -53,6 +54,7 @@ Versão própria do [Luna Multiplayer](https://github.com/LunaMultiplayer/LunaMu
 - **Fundos, ciência e reputação somados:** cada jogo manda a variação; o servidor soma e devolve o total oficial a todos.
 
 ## Cliente (cada jogador)
+Pelo CKAN: abra o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan) em Arquivo → Instalar de .ckan. À mão:
 1. Feche o KSP (1.12.5).
 2. Extraia `LMP-OPM-9.0.1-Cliente.zip` **dentro da pasta do KSP** (ele traz `GameData/LunaMultiplayer` e `GameData/000_Harmony`). Se já houver um LunaMultiplayer, substitua.
 3. Abra o KSP e use o botão do LMP no menu principal para conectar.

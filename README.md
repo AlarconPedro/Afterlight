@@ -80,7 +80,8 @@ choice): EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mod
 ## Install
 **With CKAN, today:** Afterlight is waiting for approval in the CKAN index, so it does not show up in the search yet.
 Download [`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
-and open it in CKAN with File → Install from .ckan. Keep the recommended mods checked to get the whole pack (the four
+and [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan)
+(the co-op client), then in CKAN use File → Install from .ckan and select **both files at once**. Keep the recommended mods checked to get the whole pack (the four
 star systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). If CKAN asks for a KSPBurst provider,
 pick **KSPBurst (KSPBurst Compiler)**: choosing KSPBurst-Lite there installs a version that is too old.
 
@@ -88,7 +89,9 @@ pick **KSPBurst (KSPBurst Compiler)**: choosing KSPBurst-Lite there installs a v
 and Parallax themselves, so CKAN may show those checked: uncheck them if you don't want them (Parallax alone is over
 3 GB).
 
-Once Afterlight is in the index, you can search for it in CKAN as usual. `Afterlight-Modpack.ckan` (the exact full
+Once Afterlight is in the index, you can search for it in CKAN as usual, and the multiplayer client comes along as a
+recommended mod. Playing alone? You can leave it out. Whoever hosts also needs the
+[server](https://github.com/AlarconPedro/Afterlight/releases/tag/multiplayer-v9.0.1). `Afterlight-Modpack.ckan` (the exact full
 list) also only works from then on.
 
 Manual: copy `GameData/OPMIntegracoes` into your KSP `GameData` and install the dependencies listed below.
@@ -138,14 +141,17 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
 
 **Pelo CKAN, hoje:** o Afterlight aguarda aprovação no índice do CKAN e ainda não aparece na busca. Baixe o
 [`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
-e abra no CKAN em Arquivo → Instalar de .ckan. Deixe marcados os mods recomendados para ter o pacote completo (os
+e o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan)
+(o cliente do multiplayer), vá no CKAN em Arquivo → Instalar de .ckan e selecione **os dois arquivos de uma vez**. Deixe marcados os mods recomendados para ter o pacote completo (os
 quatro sistemas, peças de bases e estações, ferramentas, TAC e IVA). Se o CKAN perguntar qual KSPBurst usar, escolha
 **KSPBurst (KSPBurst Compiler)**: o KSPBurst-Lite, nessa pergunta, instala uma versão antiga demais.
 
 **Os gráficos são escolha sua.** O Afterlight só os sugere, mas alguns dos sistemas estelares recomendam EVE, Scatterer
 e Parallax por conta própria, e o CKAN pode mostrá-los marcados: desmarque se não quiser (só o Parallax passa de 3 GB).
 
-Quando o Afterlight entrar no índice, é só procurar por ele no CKAN. O `Afterlight-Modpack.ckan` (a lista exata) também
+Quando o Afterlight entrar no índice, é só procurar por ele no CKAN, e o cliente do multiplayer vem junto como
+recomendado. Vai jogar sozinho? Pode deixar de fora. Quem hospeda também precisa do
+[servidor](https://github.com/AlarconPedro/Afterlight/releases/tag/multiplayer-v9.0.1). O `Afterlight-Modpack.ckan` (a lista exata) também
 só funciona a partir daí.
 
 O Afterlight é gratuito e tudo continua gratuito. Se você curte a jornada, pode
