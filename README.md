@@ -63,12 +63,18 @@ client for every player, ready-to-run servers for Windows, Mac and Linux) adds:
 - **Shared colonies**: everyone's colonies and buildings are merged by the server instead of overwriting each other.
 - **Shared career**: funds, science and reputation are added up; contracts only move forward.
 
+### What the multiplayer sends over the network
+Afterlight itself contacts nothing. The multiplayer client asks for consent on first use and then:
+- sends your player name, a device identifier (used to recognize you) and your KSP and mod information to the server you join, which also sees your IP address;
+- contacts Luna Multiplayer's master servers and their lists on GitHub for the public server list, plus time servers (such as NIST) and public IP lookup services.
+
+A server you host is listed publicly by default; set `RegisterWithMasterServer` to `false` in its `Config` folder to turn that off.
+
 ### Quality of life
 - **Mini-map** of the body you are orbiting (once it has been scanned), with day and night.
 - **Faster IVA**: the outside world is only drawn when you can see it through a window — measured 11–13 → 38–42 FPS
   inside a base greenhouse, with no visual difference.
 - **762 parts translated** to Brazilian Portuguese (English stays as it was).
-- A small, optional "Support Afterlight" link in the main menu (never in flight).
 
 ### What the full CKAN pack brings
 Install **Afterlight** and keep the **recommended** mods checked (CKAN checks them by default): the four star systems;
@@ -79,8 +85,8 @@ choice): EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mod
 
 ## Install
 **With CKAN, today:** Afterlight is waiting for approval in the CKAN index, so it does not show up in the search yet.
-Download [`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
-and [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan)
+Download [`Afterlight-1.25.7.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/Afterlight-1.25.7.ckan)
+and [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/AfterlightMultiplayer-9.0.1.ckan)
 (the co-op client), then in CKAN use File → Install from .ckan and select **both files at once**. Keep the recommended mods checked to get the whole pack (the four
 star systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). If CKAN asks for a KSPBurst provider,
 pick **KSPBurst (KSPBurst Compiler)**: choosing KSPBurst-Lite there installs a version that is too old.
@@ -140,8 +146,8 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
 **Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
 
 **Pelo CKAN, hoje:** o Afterlight aguarda aprovação no índice do CKAN e ainda não aparece na busca. Baixe o
-[`Afterlight-1.25.6.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/Afterlight-1.25.6.ckan)
-e o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.6/AfterlightMultiplayer-9.0.1.ckan)
+[`Afterlight-1.25.7.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/Afterlight-1.25.7.ckan)
+e o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/AfterlightMultiplayer-9.0.1.ckan)
 (o cliente do multiplayer), vá no CKAN em Arquivo → Instalar de .ckan e selecione **os dois arquivos de uma vez**. Deixe marcados os mods recomendados para ter o pacote completo (os
 quatro sistemas, peças de bases e estações, ferramentas, TAC e IVA). Se o CKAN perguntar qual KSPBurst usar, escolha
 **KSPBurst (KSPBurst Compiler)**: o KSPBurst-Lite, nessa pergunta, instala uma versão antiga demais.
