@@ -19,6 +19,8 @@ with the features alone.
 Afterlight is free, and every feature stays free. If you enjoy the journey, you can
 [support it on GitHub Sponsors](https://github.com/sponsors/AlarconPedro).
 
+Questions, ideas or bugs? Join the [topic on the KSP forum](https://forum.kerbalspaceprogram.com/topic/232433-112x-afterlight-out-of-the-cradle-build-interplanetary-colonies-from-nothing-across-four-star-systems-v1257/) or open an [issue](https://github.com/AlarconPedro/Afterlight/issues).
+
 ## What you will do
 
 ### Leave the cradle — four star systems linked by wormholes
@@ -120,6 +122,8 @@ Deixe o berço. Atravesse a escuridão de um buraco negro. Seja guiado por Anubi
 recomece numa nova Gaia. O **Afterlight** é um modpack de jogabilidade para o KSP 1.12.x sobre construir colônias
 interplanetárias do zero, em quatro sistemas estelares ligados por buracos de minhoca: Kerbol (com o Outer Planets
 Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
+
+Dúvidas, ideias ou erros? Use o [tópico no fórum do KSP](https://forum.kerbalspaceprogram.com/topic/232433-112x-afterlight-out-of-the-cradle-build-interplanetary-colonies-from-nothing-across-four-star-systems-v1257/) ou abra uma [issue](https://github.com/AlarconPedro/Afterlight/issues).
 
 ## O que você vai fazer
 - **Quatro sistemas estelares ligados por buracos de minhoca**: Kerbol com o Outer Planets Mod; Kcalbeloh e o seu
