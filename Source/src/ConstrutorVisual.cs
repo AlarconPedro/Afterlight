@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -307,7 +308,7 @@ namespace OPMColonias
             inst.Sair();
             inst.nave = v; inst.av = peca;
             inst.nosOrigem = peca.partPrefab.attachNodes.Where(n => n.nodeType == AttachNode.NodeType.Stack).ToList();
-            if (inst.nosOrigem.Count == 0) { ScreenMessages.PostScreenMessage("Essa peça não tem nó de encaixe: use a planta.", 5f); inst.av = null; return; }
+            if (inst.nosOrigem.Count == 0) { ScreenMessages.PostScreenMessage(Tx("SemNoUsePlanta"), 5f); inst.av = null; return; }
             inst.idxNo = 0; inst.giro = 0; inst.fixo = false;
             inst.fantasma = Visual.ModeloPeca(peca);
             foreach (var col in inst.fantasma.GetComponentsInChildren<Collider>(true)) Destroy(col);
@@ -315,7 +316,7 @@ namespace OPMColonias
             inst.CriarMarcadores();
             InputLockManager.SetControlLock(ControlTypes.ALL_SHIP_CONTROLS | ControlTypes.ACTIONS_ALL | ControlTypes.STAGING | ControlTypes.THROTTLE
                 | ControlTypes.EVA_INPUT | ControlTypes.TIMEWARP | ControlTypes.MAP_TOGGLE | ControlTypes.VESSEL_SWITCHING | ControlTypes.PAUSE, Trava);
-            ScreenMessages.PostScreenMessage("Modo construção: a peça segue o mouse e gruda nas bolinhas verdes • 1 mover, 2 ajustar posição, 3 girar (W/A/S/D, Shift = fino) • Q/E gira, R troca o encaixe • clique abre V/X • botão direito move a câmera • Esc cancela", 10f, ScreenMessageStyle.UPPER_CENTER);
+            ScreenMessages.PostScreenMessage(Tx("ModoConstrucao"), 10f, ScreenMessageStyle.UPPER_CENTER);
         }
 
         readonly List<KeyValuePair<AttachNode, GameObject>> marcadores = new List<KeyValuePair<AttachNode, GameObject>>();
@@ -377,9 +378,9 @@ namespace OPMColonias
             var m = inst.nave.FindVesselModuleImplementing<OPMObras>();
             if (m == null) return false;
             var o = inst.ObraFinal();
-            if (m.Fila.Any(x => x.Alvo == o.Alvo && x.NoAlvo == o.NoAlvo)) { ScreenMessages.PostScreenMessage("Já existe obra nesse nó.", 4f); return false; }
+            if (m.Fila.Any(x => x.Alvo == o.Alvo && x.NoAlvo == o.NoAlvo)) { ScreenMessages.PostScreenMessage(Tx("JaExiste"), 4f); return false; }
             m.Fila.Add(o);
-            ScreenMessages.PostScreenMessage($"Obra iniciada: {inst.av.title}", 4f);
+            ScreenMessages.PostScreenMessage(Tx("ObraIniciada", inst.av.title), 4f);
             inst.Sair();
             return true;
         }
@@ -396,7 +397,7 @@ namespace OPMColonias
             rot = gMundo * rot; pos = pivo + gMundo * (pos - pivo) + alvo.transform.TransformVector(desloc);
             fantasma.transform.SetPositionAndRotation(pos, rot);
             bool bate = Bate(alvo);
-            aviso = bate && motivo != "chão" ? "encosta em " + motivo : "";
+            aviso = bate && motivo != "chão" ? Tx("EncostaEm", motivo) : "";
             valido = noAlvo.attachedPart == null && !(bate && motivo == "chão");
             Visual.Tingir(fantasma, valido ? Color.green : Color.red, 0.8f);
             foreach (var mk in marcadores) if (mk.Value != null) mk.Value.GetComponent<Renderer>().sharedMaterial = mk.Key == noAlvo ? matMarcadorAtivo : matMarcador;
@@ -473,7 +474,7 @@ namespace OPMColonias
         {
             if (av == null) return;
             if (nave == null || nave != FlightGlobals.ActiveVessel) { Sair(); return; }
-            if (Input.GetKeyDown(KeyCode.Escape)) { Sair(); fecharPausa = 5; ScreenMessages.PostScreenMessage("Construção cancelada.", 3f); return; }
+            if (Input.GetKeyDown(KeyCode.Escape)) { Sair(); fecharPausa = 5; ScreenMessages.PostScreenMessage(Tx("Cancelada"), 3f); return; }
             bool shift = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             bool mudou = false;
             if (Input.GetKeyDown(KeyCode.Alpha1)) modo = 1;
@@ -530,7 +531,7 @@ namespace OPMColonias
             if (Input.GetMouseButtonDown(0) && !MouseNosBotoes())
             {
                 if (alvo != null) { fixo = true; FocarCamera(true); }
-                else ScreenMessages.PostScreenMessage("Leve a peça até uma bolinha verde (nó livre da base).", 3f);
+                else ScreenMessages.PostScreenMessage(Tx("LeveAteNo"), 3f);
             }
         }
 
@@ -542,7 +543,7 @@ namespace OPMColonias
             if (!fixo || cam == null)
             {
                 GUI.Label(new Rect(Input.mousePosition.x + 18, Screen.height - Input.mousePosition.y + 10, 460, 60),
-                    $"{av.title} • {new Obra { Custo = JanelaObras.Custo(av), Avancado = MetaisRaros.ParteAvancada(av) }.TextoCusto()}\nModo {modo}: {(modo == 1 ? "mover" : modo == 2 ? "ajustar posição (W/A/S/D)" : "girar (W/S/A/D)")} • Q/E gira • R troca encaixe ({nosOrigem[idxNo].id}) • clique: confirmar • Esc cancela");
+                    $"{av.title} • {new Obra { Custo = JanelaObras.Custo(av), Avancado = MetaisRaros.ParteAvancada(av) }.TextoCusto()}\n{Tx("DicaMouse", modo, Tx("Modo" + modo), nosOrigem[idxNo].id)}");
                 return;
             }
             // V e X no centro de onde a peça vai ficar
@@ -551,7 +552,7 @@ namespace OPMColonias
             if (sp.z <= 0) return;
             float x = sp.x, y = Screen.height - sp.y;
             var rotulo = new GUIStyle(GUI.skin.box) { fontSize = 12 };
-            var txt = $"{av.title} • {new Obra { Custo = JanelaObras.Custo(av), Avancado = MetaisRaros.ParteAvancada(av) }.TextoCusto()} • modo {modo} (1 mover, 2 posição, 3 girar)" + (!valido ? "  (bate no chão: ajuste com 2/3 ou escolha outro nó)" : aviso.Length > 0 ? "  (" + aviso + ")" : "");
+            var txt = $"{av.title} • {new Obra { Custo = JanelaObras.Custo(av), Avancado = MetaisRaros.ParteAvancada(av) }.TextoCusto()} • {Tx("DicaFixo", modo)}" + (!valido ? "  " + Tx("BateChao") : aviso.Length > 0 ? "  (" + aviso + ")" : "");
             var tam = rotulo.CalcSize(new GUIContent(txt));
             GUI.Box(new Rect(x - tam.x / 2, y - 62, tam.x + 6, tam.y + 2), txt, rotulo);
             botaoV = new Rect(x - 46, y - 20, 40, 40); botaoX = new Rect(x + 6, y - 20, 40, 40);
@@ -560,7 +561,7 @@ namespace OPMColonias
             GUI.backgroundColor = valido ? new Color(0.3f, 1f, 0.3f) : Color.gray;
             if (GUI.Button(botaoV, "V", estilo) && valido) Confirmar();
             GUI.backgroundColor = new Color(1f, 0.35f, 0.3f);
-            if (av != null && GUI.Button(botaoX, "X", estilo)) { Sair(); ScreenMessages.PostScreenMessage("Construção cancelada.", 3f); }
+            if (av != null && GUI.Button(botaoX, "X", estilo)) { Sair(); ScreenMessages.PostScreenMessage(Tx("Cancelada"), 3f); }
             GUI.backgroundColor = cor;
         }
     }
@@ -934,15 +935,15 @@ namespace OPMColonias
                 c.BarraCheia.localPosition = new Vector3(-c.Largura * (1 - f) / 2f, 0, -0.02f);
                 var o = c.Obra;
                 string linha2;
-                if (o.Pausada) linha2 = "PARADA";
+                if (o.Pausada) linha2 = Tx("PARADA");
                 else
                 {
                     double falta = o.Falta();
-                    linha2 = $"{o.Kerbals} kerbal{(o.Kerbals == 1 ? "" : "s")}" + (double.IsInfinity(falta) ? "" : " • " + KSPUtil.PrintTimeCompact(falta, false));
-                    var est = o.Estado.Length > 0 && o.Estado != "esperando kerbal" ? o.Estado : (m != null && o.Kerbals > 0 ? m.Aviso : o.Estado);
+                    linha2 = TxN("NKerbals", o.Kerbals) + (double.IsInfinity(falta) ? "" : " • " + KSPUtil.PrintTimeCompact(falta, false));
+                    var est = o.Estado.Length > 0 && o.Estado != Tx("EsperandoKerbal") ? o.Estado : (m != null && o.Kerbals > 0 ? m.Aviso : o.Estado);
                     if (!string.IsNullOrEmpty(est)) linha2 += "\n" + est;
                 }
-                c.Texto.text = $"{PartLoader.getPartInfoByName(o.Peca)?.title}\n{f * 100:F0}% • prioridade {Obra.NomesPrioridade[Mathf.Clamp(o.Prioridade, 0, 2)]}\n{linha2}";
+                c.Texto.text = $"{PartLoader.getPartInfoByName(o.Peca)?.title}\n{f * 100:F0}% • {Tx("LinhaPrioridade", Obra.NomesPrioridade[Mathf.Clamp(o.Prioridade, 0, 2)])}\n{linha2}";
                 if (cam != null)
                 {
                     var placa = c.Texto.transform.parent;
@@ -954,11 +955,11 @@ namespace OPMColonias
             foreach (var porNave in grupos.Where(g => g.Bonecos != null).GroupBy(g => g.Nave))
             {
                 var m = porNave.Key?.FindVesselModuleImplementing<OPMObras>();
-                bool trabalhando = m != null && (string.IsNullOrEmpty(m.Aviso) || m.Aviso.StartsWith("sem RocketParts") || m.Aviso.StartsWith("sem componentes"));
+                bool trabalhando = m != null && (string.IsNullOrEmpty(m.Aviso) || m.Aviso == Tx("SemRP") || m.Aviso == Tx("SemAv"));
                 var quer = new Dictionary<Grupo, int>();
                 foreach (var g in porNave)
                 {
-                    int q = trabalhando ? g.M.Where(c => !c.Obra.Pausada && !c.Obra.Estado.StartsWith("sem RocketParts") && !c.Obra.Estado.StartsWith("sem componentes")).Sum(c => c.Obra.Kerbals) : 0;
+                    int q = trabalhando ? g.M.Where(c => !c.Obra.Pausada && c.Obra.Estado != Tx("SemRP") && c.Obra.Estado != Tx("SemAv")).Sum(c => c.Obra.Kerbals) : 0;
                     bool perto = cam != null && (cam.transform.position - g.Raiz.transform.position).sqrMagnitude < 400f * 400f;
                     if (!perto || TimeWarp.CurrentRate > 10f || !ConfigConstrucao.Bonecos) q = 0;
                     quer[g] = q;
@@ -990,7 +991,7 @@ namespace OPMColonias
             if (acelerando != null && TimeWarp.CurrentRateIndex > 0)
             {
                 bool naFila = FlightGlobals.VesselsLoaded.Any(v => v.FindVesselModuleImplementing<OPMObras>()?.Fila.Contains(acelerando) == true);
-                if (!naFila || acelerando.Pronta) { TimeWarp.SetRate(0, true); acelerando = null; ScreenMessages.PostScreenMessage("Obra concluída: tempo normal.", 4f); }
+                if (!naFila || acelerando.Pronta) { TimeWarp.SetRate(0, true); acelerando = null; ScreenMessages.PostScreenMessage(Tx("TempoNormalAviso"), 4f); }
             }
             else if (acelerando != null && TimeWarp.CurrentRateIndex == 0) acelerando = null;
         }
@@ -1003,14 +1004,14 @@ namespace OPMColonias
             if (m == null) return;
             m.Alocar();
             double falta = o.Falta();
-            if (double.IsInfinity(falta)) { ScreenMessages.PostScreenMessage("Ninguém está trabalhando nessa obra.", 3f); return; }
+            if (double.IsInfinity(falta)) { ScreenMessages.PostScreenMessage(Tx("NinguemTrabalha"), 3f); return; }
             if (OPMObras.ComTAC && !m.Turnos) falta *= 2;   // diurno/noturno: metade do dia
             TimeWarp.fetch.Mode = TimeWarp.Modes.HIGH;
             int idx = 1;
             for (int i = 1; i < TimeWarp.fetch.warpRates.Length; i++) if (TimeWarp.fetch.warpRates[i] <= Math.Max(falta / 20.0, 5)) idx = i;
             TimeWarp.SetRate(idx, false);
             inst.acelerando = o;
-            ScreenMessages.PostScreenMessage($"Acelerando a obra ({TimeWarp.fetch.warpRates[idx]}x)", 3f);
+            ScreenMessages.PostScreenMessage(Tx("Acelerando", TimeWarp.fetch.warpRates[idx]), 3f);
         }
 
         /// <summary>Para o teste da bancada.</summary>
@@ -1031,32 +1032,32 @@ namespace OPMColonias
                 var o = c.Obra;
                 var av = PartLoader.getPartInfoByName(o.Peca);
                 GUILayout.Label($"<b>{av?.title}</b>");
-                GUILayout.Label($"{100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}% de {o.TextoCusto()}" + (o.Pausada ? " • PARADA" : ""));
+                GUILayout.Label(Tx("PctDe", $"{100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}", o.TextoCusto()) + (o.Pausada ? " • " + Tx("PARADA") : ""));
                 if (m != null)
                 {
                     double falta = o.Falta();
-                    GUILayout.Label($"Kerbals nesta obra: {o.Kerbals} de {OPMObras.Limite(o)} que cabem" + (o.Manual >= 0 ? " (escolhido à mão)" : " (automático)")
-                        + $"\nLivres na base: {m.Livres} • ritmo {o.RitmoAtual:F2} t/h" + (double.IsInfinity(falta) ? "" : " • falta " + KSPUtil.PrintTimeCompact(falta, false))
-                        + $"\nModo {m.Modo()}" + (string.IsNullOrEmpty(o.Estado) ? "" : " • " + o.Estado));
+                    GUILayout.Label(Tx("KerbalsNaObra", o.Kerbals, OPMObras.Limite(o)) + (o.Manual >= 0 ? " " + Tx("AMao") : " " + Tx("AutoP"))
+                        + "\n" + Tx("LivresRitmo", m.Livres, $"{o.RitmoAtual:F2}") + (double.IsInfinity(falta) ? "" : " • " + Tx("FaltaTempo", KSPUtil.PrintTimeCompact(falta, false)))
+                        + "\n" + Tx("ModoTurno", m.Modo()) + (string.IsNullOrEmpty(o.Estado) ? "" : " • " + o.Estado));
                     GUILayout.BeginHorizontal();
-                    GUILayout.Label("Prioridade:", GUILayout.Width(80));
+                    GUILayout.Label(Tx("Prioridade"), GUILayout.Width(80));
                     for (int p = 0; p < 3; p++)
                         if (GUILayout.Toggle(o.Prioridade == p, Obra.NomesPrioridade[p], "Button") && o.Prioridade != p) { o.Prioridade = p; m.Alocar(); }
                     GUILayout.EndHorizontal();
                     GUILayout.BeginHorizontal();
-                    if (GUILayout.Button("Pedir kerbal")) { var e = m.PedirKerbal(o, +1); if (e != null) ScreenMessages.PostScreenMessage(e, 3f); }
-                    if (GUILayout.Button("Retirar kerbal")) m.PedirKerbal(o, -1);
-                    if (o.Manual >= 0 && GUILayout.Button("Automático")) { o.Manual = -1; m.Alocar(); }
+                    if (GUILayout.Button(Tx("PedirKerbal"))) { var e = m.PedirKerbal(o, +1); if (e != null) ScreenMessages.PostScreenMessage(e, 3f); }
+                    if (GUILayout.Button(Tx("RetirarKerbal"))) m.PedirKerbal(o, -1);
+                    if (o.Manual >= 0 && GUILayout.Button(Tx("Automatico"))) { o.Manual = -1; m.Alocar(); }
                     GUILayout.EndHorizontal();
                     GUILayout.BeginHorizontal();
-                    if (GUILayout.Button(o.Pausada ? "Retomar obra" : "Parar obra")) { o.Pausada = !o.Pausada; m.Alocar(); }
-                    if (!o.Pausada && GUILayout.Button("Acelerar")) Acelerar(c.Nave, o);
-                    if (TimeWarp.CurrentRateIndex > 0 && GUILayout.Button("Tempo normal")) { TimeWarp.SetRate(0, true); acelerando = null; }
+                    if (GUILayout.Button(o.Pausada ? Tx("RetomarObra") : Tx("PararObra"))) { o.Pausada = !o.Pausada; m.Alocar(); }
+                    if (!o.Pausada && GUILayout.Button(Tx("Acelerar"))) Acelerar(c.Nave, o);
+                    if (TimeWarp.CurrentRateIndex > 0 && GUILayout.Button(Tx("TempoNormal"))) { TimeWarp.SetRate(0, true); acelerando = null; }
                     GUILayout.EndHorizontal();
                 }
-                if (GUILayout.Button("Fechar")) aberto = null;
+                if (GUILayout.Button(Tx("Fechar"))) aberto = null;
                 GUI.DragWindow();
-            }, "Obra");
+            }, Tx("Obra"));
         }
     }
 

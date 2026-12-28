@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -59,7 +60,7 @@ namespace OPMColonias
             Pastas = (n.GetValue("pastas") ?? "").Split(',').Select(s => s.Trim()).Where(s => s.Length > 0).ToList();
         }
 
-        public static readonly string[] NomesTurno = { "diurno", "noturno", "integral" };
+        public static string[] NomesTurno { get { return new[] { Tx("Turno0"), Tx("Turno1"), Tx("Turno2") }; } }
 
         static double Num(ConfigNode n, string k, double def)
         {
@@ -90,7 +91,7 @@ namespace OPMColonias
         public double RitmoAtual;    // t/h
         public string Estado = "";
 
-        public static readonly string[] NomesPrioridade = { "baixa", "média", "alta" };
+        public static string[] NomesPrioridade { get { return new[] { Tx("Prio0"), Tx("Prio1"), Tx("Prio2") }; } }
         public static int Peso(int prioridade) { return prioridade <= 0 ? 1 : prioridade == 1 ? 2 : 3; }
         public bool Pronta { get { return Feito >= Custo - 1e-6; } }
 
@@ -103,7 +104,7 @@ namespace OPMColonias
         public string TextoCusto(bool faltando = false)
         {
             double f = faltando ? Math.Max(0, Custo - Feito) : Custo;
-            return $"{f * PorUnidadeRP:F0} RP" + (Avancado > 0 ? $" + {f * PorUnidadeAv:F0} comp. avançados" : "");
+            return $"{f * PorUnidadeRP:F0} RP" + (Avancado > 0 ? " + " + Tx("CompAv", $"{f * PorUnidadeAv:F0}") : "");
         }
 
         /// <summary>Tempo de trabalho que falta (s) no ritmo atual; infinito se ninguém trabalha nela.</summary>
@@ -149,10 +150,10 @@ namespace OPMColonias
     /// <summary>Botão "Obras da base" no menu (clique direito) das peças com oficina.</summary>
     public class OPMConstrutorBase : PartModule
     {
-        [KSPField(guiActive = true, guiName = "Obra")]
-        public string situacao = "nenhuma";
+        [KSPField(guiActive = true, guiName = "#OPM_Obra")]
+        public string situacao = "";
 
-        [KSPEvent(guiActive = true, guiName = "Obras da base")]
+        [KSPEvent(guiActive = true, guiName = "#OPM_ObrasDaBase")]
         public void AbrirObras()
         {
             JanelaObras.Abrir(vessel, part);
@@ -200,17 +201,17 @@ namespace OPMColonias
 
         public string Modo()
         {
-            if (!ComTAC) return "contínuo";
-            return TurnoEfetivo == 2 ? "integral (turnos 24h)" : TurnoEfetivo == 1 ? "noturno" : "diurno";
+            if (!ComTAC) return Tx("Continuo");
+            return TurnoEfetivo == 2 ? Tx("Integral24") : Tx(TurnoEfetivo == 1 ? "Turno1" : "Turno0");
         }
 
         public string Resumo()
         {
-            if (Fila.Count == 0) return string.IsNullOrEmpty(Aviso) ? "nenhuma" : Aviso;
+            if (Fila.Count == 0) return string.IsNullOrEmpty(Aviso) ? Tx("Nenhuma") : Aviso;
             var o = Fila.Where(x => !x.Pausada).OrderByDescending(x => x.Prioridade).FirstOrDefault() ?? Fila[0];
             var t = PartLoader.getPartInfoByName(o.Peca)?.title ?? o.Peca;
             var mais = Fila.Count > 1 ? $" (+{Fila.Count - 1})" : "";
-            if (o.Pronta) return t + ": pronta, instalando" + mais;
+            if (o.Pronta) return Tx("ProntaInstalando", t) + mais;
             return $"{t} {100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}%" + mais + (string.IsNullOrEmpty(Aviso) ? "" : " (" + Aviso + ")");
         }
 
@@ -262,7 +263,7 @@ namespace OPMColonias
         public static int Dividir(List<Obra> fila, List<double> produtividades)
         {
             var prods = produtividades.OrderByDescending(x => x).ToList();
-            foreach (var o in fila) { o.Kerbals = 0; o.RitmoAtual = 0; o.Estado = o.Pausada ? "parada" : ""; }
+            foreach (var o in fila) { o.Kerbals = 0; o.RitmoAtual = 0; o.Estado = o.Pausada ? Tx("Parada") : ""; }
             var ativas = fila.Where(o => !o.Pausada && !o.Pronta).ToList();
             int livres = prods.Count;
             foreach (var o in ativas.Where(o => o.Manual >= 0).OrderByDescending(o => o.Prioridade))
@@ -289,7 +290,7 @@ namespace OPMColonias
                 double r = 0;
                 for (int i = 0; i < o.Kerbals && idx < prods.Count; i++) r += prods[idx++];
                 o.RitmoAtual = r * ConfigConstrucao.ToneladasPorHora;
-                if (o.Kerbals == 0) o.Estado = "esperando kerbal";
+                if (o.Kerbals == 0) o.Estado = Tx("EsperandoKerbal");
             }
             return livres;
         }
@@ -360,11 +361,11 @@ namespace OPMColonias
             int novo = Math.Max(0, atual + delta);
             if (delta > 0)
             {
-                if (novo > Limite(o)) return "não cabe mais ninguém em volta dessa obra";
+                if (novo > Limite(o)) return Tx("NaoCabe");
                 if (Livres <= 0)
                 {   // tira de uma obra automática de prioridade menor ou igual
                     var doadora = Fila.Where(x => x != o && x.Manual < 0 && x.Kerbals > 0).OrderBy(x => x.Prioridade).FirstOrDefault();
-                    if (doadora == null) return "nenhum kerbal livre";
+                    if (doadora == null) return Tx("NenhumLivre");
                 }
             }
             o.Manual = novo;
@@ -386,16 +387,16 @@ namespace OPMColonias
         void Trabalhar(double dt)
         {
             Alocar();
-            if (Fila.All(o => o.Pausada || o.Pronta)) { Aviso = Fila.Any(o => o.Pausada) ? "obras paradas" : ""; return; }
+            if (Fila.All(o => o.Pausada || o.Pronta)) { Aviso = Fila.Any(o => o.Pausada) ? Tx("ObrasParadas") : ""; return; }
             var densidade = PartResourceLibrary.Instance.GetDefinition("RocketParts")?.density ?? 0.005;
             int trabalhando = Fila.Sum(o => o.Kerbals);
-            if (trabalhando == 0) { Aviso = "sem kerbals"; return; }
+            if (trabalhando == 0) { Aviso = Tx("SemKerbals"); return; }
             bool tac = ComTAC;
             // Fração do intervalo em que se trabalha: contínuo/turnos = tudo; só de dia = o sol acima do horizonte
             // (intervalos longos, com a nave longe, contam metade).
             double fracao = 1;
             if (tac && TurnoEfetivo != 2) fracao = dt > 600 ? 0.5 : (Dia() == (TurnoEfetivo == 0) ? 1 : 0);
-            if (fracao <= 0) { Aviso = TurnoEfetivo == 0 ? "noite: kerbals descansando" : "dia: turma da noite descansando"; return; }
+            if (fracao <= 0) { Aviso = TurnoEfetivo == 0 ? Tx("NoiteDescanso") : Tx("DiaDescanso"); return; }
             double tempo = dt * fracao;
             // Turnos 24h: suporte à vida extra de quem está trabalhando; se faltar, para.
             if (tac && Turnos && ConfigConstrucao.ConsumoExtraTurnos > 0)
@@ -403,7 +404,7 @@ namespace OPMColonias
                 double f = trabalhando * ConfigConstrucao.ConsumoExtraTurnos * tempo;
                 if (Recursos.Total(vessel, Taxas.Food.name) < Taxas.FoodRate * f || Recursos.Total(vessel, Taxas.Water.name) < Taxas.WaterRate * f
                     || Recursos.Total(vessel, Taxas.Oxygen.name) < Taxas.OxygenRate * f)
-                { Aviso = "turnos parados: falta comida/água/oxigênio"; return; }
+                { Aviso = Tx("TurnosParados"); return; }
                 Recursos.Consumir(vessel, Taxas.Food.name, Taxas.FoodRate * f);
                 Recursos.Consumir(vessel, Taxas.Water.name, Taxas.WaterRate * f);
                 Recursos.Consumir(vessel, Taxas.Oxygen.name, Taxas.OxygenRate * f);
@@ -419,8 +420,8 @@ namespace OPMColonias
                 if (quer <= 0) continue;
                 double fator = 1; string falta = null;
                 double rp = quer * o.PorUnidadeRP, av = quer * o.PorUnidadeAv;
-                if (rp > 0) { double t = Recursos.Total(vessel, "RocketParts"); if (t < rp) { fator = t / rp; falta = "sem RocketParts"; } }
-                if (av > 0) { double t = Recursos.Total(vessel, MetaisRaros.Componentes); if (t < av * fator) { fator = t / av; falta = "sem componentes avançados"; } }
+                if (rp > 0) { double t = Recursos.Total(vessel, "RocketParts"); if (t < rp) { fator = t / rp; falta = Tx("SemRP"); } }
+                if (av > 0) { double t = Recursos.Total(vessel, MetaisRaros.Componentes); if (t < av * fator) { fator = t / av; falta = Tx("SemAv"); } }
                 fator = Math.Max(0, Math.Min(1, fator));
                 if (rp > 0) Recursos.Consumir(vessel, "RocketParts", rp * fator);
                 if (av > 0) Recursos.Consumir(vessel, MetaisRaros.Componentes, av * fator);
@@ -434,7 +435,7 @@ namespace OPMColonias
         void Instalar(Obra o)
         {
             var alvo = vessel.parts.FirstOrDefault(p => p.persistentId == o.Alvo);
-            if (alvo == null) { Aviso = "a peça de encaixe não existe mais"; Devolver(o); Fila.RemoveAt(0); return; }
+            if (alvo == null) { Aviso = Tx("SemEncaixe"); Devolver(o); Fila.RemoveAt(0); return; }
             esperaAte = Time.time + 5f;
             var ondeSom = alvo.transform.position;
             string erro = KISPonte.Construir(o, alvo, () =>
@@ -445,12 +446,12 @@ namespace OPMColonias
                     { var clip = Bonecos.Clip(c); if (clip != null) AudioSource.PlayClipAtPoint(clip, ondeSom, GameSettings.SHIP_VOLUME); }
                 }
                 catch { }
-                ScreenMessages.PostScreenMessage($"Obra concluída: {PartLoader.getPartInfoByName(o.Peca)?.title}", 6f, ScreenMessageStyle.UPPER_CENTER);
+                ScreenMessages.PostScreenMessage(Tx("ObraConcluida", PartLoader.getPartInfoByName(o.Peca)?.title), 6f, ScreenMessageStyle.UPPER_CENTER);
             });
             if (erro != null)
             {
                 Aviso = erro;
-                ScreenMessages.PostScreenMessage("Obra não instalada: " + erro, 8f, ScreenMessageStyle.UPPER_CENTER);
+                ScreenMessages.PostScreenMessage(Tx("ObraNaoInstalada", erro), 8f, ScreenMessageStyle.UPPER_CENTER);
                 Devolver(o);
             }
             Fila.Remove(o);
@@ -595,11 +596,11 @@ namespace OPMColonias
         public static string Construir(Obra o, Part alvo, Action pronto)
         {
             Procurar();
-            if (criar == null || snapshot == null) return "KIS não encontrado";
+            if (criar == null || snapshot == null) return Tx("SemKIS");
             var av = PartLoader.getPartInfoByName(o.Peca);
-            if (av == null) return "peça não existe: " + o.Peca;
-            if (!Pose(o, alvo, av, out var pos, out var rot, out var noAlvo)) return "nó de encaixe não encontrado";
-            if (noAlvo != null && noAlvo.attachedPart != null) return "o nó já está ocupado";
+            if (av == null) return Tx("PecaNaoExiste", o.Peca);
+            if (!Pose(o, alvo, av, out var pos, out var rot, out var noAlvo)) return Tx("SemNo");
+            if (noAlvo != null && noAlvo.attachedPart != null) return Tx("NoOcupado");
             var cfg = (ConfigNode)snapshot.Invoke(utilNos, new object[] { av.partPrefab });
             foreach (var r in cfg.GetNodes("RESOURCE")) r.SetValue("amount", "0");   // a peça nasce vazia
             Delegate cb = null;
@@ -616,7 +617,7 @@ namespace OPMColonias
             catch (Exception e)
             {
                 Debug.LogException(e);
-                return "falha ao criar a peça (" + (e.InnerException ?? e).GetType().Name + ")";
+                return Tx("FalhaPeca", (e.InnerException ?? e).GetType().Name);
             }
             Debug.Log($"[OPM Construção] {o.Peca} encaixada em {alvo.partInfo.name}/{o.NoAlvo}");
             return null;
@@ -700,11 +701,11 @@ namespace OPMColonias
         public static string ProximaObra(OPMObras m)
         {
             var raiz = File.Exists(m.Planta) ? Ler(m.Planta) : null;
-            if (raiz == null) { m.Planta = ""; return m.Aviso = "planta não encontrada"; }
+            if (raiz == null) { m.Planta = ""; return m.Aviso = Tx("PlantaSumiu"); }
             var v = m.Vessel;
             var inicio = v.parts.FirstOrDefault(p => p.partInfo.name == raiz.Nome && p.FindModuleImplementing<OPMConstrutorBase>() != null)
                          ?? v.parts.FirstOrDefault(p => p.partInfo.name == raiz.Nome);
-            if (inicio == null) { m.Planta = ""; return m.Aviso = "a planta tem que começar pela mesma peça da base"; }
+            if (inicio == null) { m.Planta = ""; return m.Aviso = Tx("PlantaRaiz"); }
             var fila = new Queue<KeyValuePair<PecaPlanta, Part>>();
             fila.Enqueue(new KeyValuePair<PecaPlanta, Part>(raiz, inicio));
             int faltam = 0; Obra proxima = null;
@@ -729,9 +730,9 @@ namespace OPMColonias
                     }
                 }
             }
-            if (proxima == null) { m.Planta = ""; ScreenMessages.PostScreenMessage("Planta concluída!", 6f, ScreenMessageStyle.UPPER_CENTER); return m.Aviso = "planta concluída"; }
+            if (proxima == null) { m.Planta = ""; ScreenMessages.PostScreenMessage(Tx("PlantaPronta"), 6f, ScreenMessageStyle.UPPER_CENTER); return m.Aviso = Tx("PlantaPronta2"); }
             m.Fila.Add(proxima);
-            return m.Aviso = $"planta: faltam {faltam} peças";
+            return m.Aviso = Tx("PlantaFaltam", faltam);
         }
 
         static int Contar(PecaPlanta p) { return 1 + p.Filhos.Sum(Contar); }
@@ -840,21 +841,21 @@ namespace OPMColonias
             if (!aberta || nave == null) return;
             if (nave != FlightGlobals.ActiveVessel) { aberta = false; Destacar(null); return; }
             GUI.skin = HighLogic.Skin;
-            janela = GUILayout.Window(GetInstanceID(), janela, Desenhar, "Obras da base — " + nave.vesselName);
+            janela = GUILayout.Window(GetInstanceID(), janela, Desenhar, Tx("ObrasDaBase") + " — " + nave.vesselName);
         }
 
         void Desenhar(int id)
         {
             var m = nave.FindVesselModuleImplementing<OPMObras>();
-            if (m == null) { GUILayout.Label("Sem módulo de obras."); GUI.DragWindow(); return; }
+            if (m == null) { GUILayout.Label(Tx("SemModulo")); GUI.DragWindow(); return; }
             double ritmo = m.Ritmo(out int kerbals);
             double rp = Recursos.Total(nave, "RocketParts"), spTem = Recursos.Total(nave, MetaisRaros.Componentes);
-            GUILayout.Label($"Kerbals: {kerbals}  •  ritmo: {ritmo:F2} t/h  •  RocketParts: {rp:F0}  •  comp. avançados: {spTem:F0}  •  turno: {m.Modo()}" + (OPMObras.ComTAC && !m.Turnos ? (m.Dia() ? " (agora é dia)" : " (agora é noite)") : ""));
-            if (!KISPonte.Disponivel) GUILayout.Label("<color=orange>KIS não encontrado: as obras não podem ser instaladas.</color>");
+            GUILayout.Label(Tx("LinhaBase", kerbals, $"{ritmo:F2}", $"{rp:F0}", $"{spTem:F0}", m.Modo()) + (OPMObras.ComTAC && !m.Turnos ? (m.Dia() ? " " + Tx("AgoraDia") : " " + Tx("AgoraNoite")) : ""));
+            if (!KISPonte.Disponivel) GUILayout.Label("<color=orange>" + Tx("SemKISAviso") + "</color>");
             if (OPMObras.ComTAC) PainelOPM.EscolherTurno(m);
 
             m.Alocar();
-            GUILayout.Label("<b>Fila</b>" + (string.IsNullOrEmpty(m.Aviso) ? "" : "  —  " + m.Aviso) + $"  •  kerbals livres: {m.Livres}");
+            GUILayout.Label("<b>" + Tx("Fila") + "</b>" + (string.IsNullOrEmpty(m.Aviso) ? "" : "  —  " + m.Aviso) + "  •  " + Tx("KerbalsLivres", m.Livres));
             rolagemFila = GUILayout.BeginScrollView(rolagemFila, GUILayout.Height(130));
             for (int i = 0; i < m.Fila.Count; i++)
             {
@@ -862,27 +863,27 @@ namespace OPMColonias
                 var av = PartLoader.getPartInfoByName(o.Peca);
                 double falta = o.Falta();
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{i + 1}. {av?.title ?? o.Peca}{(o.DaPlanta ? " (planta)" : "")} — {100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}% de {o.TextoCusto()}"
+                GUILayout.Label($"{i + 1}. {av?.title ?? o.Peca}{(o.DaPlanta ? " " + Tx("DaPlanta") : "")} — {Tx("PctDe", $"{100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}", o.TextoCusto())}"
                     + (double.IsInfinity(falta) ? "" : $", ~{KSPUtil.PrintTimeCompact(falta, false)}") + (o.Estado.Length > 0 ? $" ({o.Estado})" : ""));
-                if (GUILayout.Button("Prioridade " + Obra.NomesPrioridade[Mathf.Clamp(o.Prioridade, 0, 2)], GUILayout.Width(130))) { o.Prioridade = (o.Prioridade + 1) % 3; m.Alocar(); }
+                if (GUILayout.Button(Tx("PrioridadeX", Obra.NomesPrioridade[Mathf.Clamp(o.Prioridade, 0, 2)]), GUILayout.Width(130))) { o.Prioridade = (o.Prioridade + 1) % 3; m.Alocar(); }
                 if (GUILayout.Button("−", GUILayout.Width(24))) Avisar(m.PedirKerbal(o, -1));
                 GUILayout.Label($"{o.Kerbals}/{OPMObras.Limite(o)}" + (o.Manual >= 0 ? "*" : ""), GUILayout.Width(40));
                 if (GUILayout.Button("+", GUILayout.Width(24))) Avisar(m.PedirKerbal(o, +1));
-                if (o.Manual >= 0 && GUILayout.Button("Auto", GUILayout.Width(44))) { o.Manual = -1; m.Alocar(); }
-                if (GUILayout.Button(o.Pausada ? "Retomar" : "Parar", GUILayout.Width(70))) { o.Pausada = !o.Pausada; m.Alocar(); }
-                if (GUILayout.Button("Cancelar", GUILayout.Width(80))) { m.Devolver(o); m.Fila.RemoveAt(i); if (o.DaPlanta) m.Planta = ""; break; }
+                if (o.Manual >= 0 && GUILayout.Button(Tx("Auto"), GUILayout.Width(44))) { o.Manual = -1; m.Alocar(); }
+                if (GUILayout.Button(o.Pausada ? Tx("Retomar") : Tx("Parar"), GUILayout.Width(70))) { o.Pausada = !o.Pausada; m.Alocar(); }
+                if (GUILayout.Button(Tx("Cancelar"), GUILayout.Width(80))) { m.Devolver(o); m.Fila.RemoveAt(i); if (o.DaPlanta) m.Planta = ""; break; }
                 GUILayout.EndHorizontal();
             }
-            if (m.Fila.Count == 0) GUILayout.Label("Nenhuma obra.");
+            if (m.Fila.Count == 0) GUILayout.Label(Tx("NenhumaObra"));
             GUILayout.EndScrollView();
 
             GUILayout.BeginHorizontal();
-            if (GUILayout.Toggle(aba == 0, "Nova obra", "Button")) aba = 0;
-            if (GUILayout.Toggle(aba == 1, "Seguir planta", "Button")) aba = 1;
+            if (GUILayout.Toggle(aba == 0, Tx("NovaObra"), "Button")) aba = 0;
+            if (GUILayout.Toggle(aba == 1, Tx("SeguirPlanta"), "Button")) aba = 1;
             GUILayout.EndHorizontal();
             if (aba == 0) NovaObra(m); else Plantas(m);
 
-            if (GUILayout.Button("Fechar")) { aberta = false; Destacar(null); }
+            if (GUILayout.Button(Tx("Fechar"))) { aberta = false; Destacar(null); }
             GUI.DragWindow();
         }
 
@@ -890,14 +891,14 @@ namespace OPMColonias
         const float Tile = 84f; const int PorLinha = 6;
         int categoria = -1;   // -1 = peças de base, -2 = todas, senão PartCategories
         static readonly KeyValuePair<PartCategories, string>[] Categorias = {
-            new KeyValuePair<PartCategories, string>(PartCategories.Pods, "Cápsulas"), new KeyValuePair<PartCategories, string>(PartCategories.FuelTank, "Tanques"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Engine, "Motores"), new KeyValuePair<PartCategories, string>(PartCategories.Control, "Controle"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Structural, "Estrutura"), new KeyValuePair<PartCategories, string>(PartCategories.Coupling, "Acoplamento"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Payload, "Carga"), new KeyValuePair<PartCategories, string>(PartCategories.Aero, "Aerodinâmica"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Ground, "Solo"), new KeyValuePair<PartCategories, string>(PartCategories.Thermal, "Térmico"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Electrical, "Elétrico"), new KeyValuePair<PartCategories, string>(PartCategories.Communication, "Comunicação"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Science, "Ciência"), new KeyValuePair<PartCategories, string>(PartCategories.Cargo, "Compartimentos"),
-            new KeyValuePair<PartCategories, string>(PartCategories.Utility, "Utilitários"), new KeyValuePair<PartCategories, string>(PartCategories.Robotics, "Robótica"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Pods, "CatPods"), new KeyValuePair<PartCategories, string>(PartCategories.FuelTank, "CatFuelTank"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Engine, "CatEngine"), new KeyValuePair<PartCategories, string>(PartCategories.Control, "CatControl"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Structural, "CatStructural"), new KeyValuePair<PartCategories, string>(PartCategories.Coupling, "CatCoupling"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Payload, "CatPayload"), new KeyValuePair<PartCategories, string>(PartCategories.Aero, "CatAero"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Ground, "CatGround"), new KeyValuePair<PartCategories, string>(PartCategories.Thermal, "CatThermal"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Electrical, "CatElectrical"), new KeyValuePair<PartCategories, string>(PartCategories.Communication, "CatCommunication"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Science, "CatScience"), new KeyValuePair<PartCategories, string>(PartCategories.Cargo, "CatCargo"),
+            new KeyValuePair<PartCategories, string>(PartCategories.Utility, "CatUtility"), new KeyValuePair<PartCategories, string>(PartCategories.Robotics, "CatRobotics"),
         };
 
         void BotaoCategoria(int id, string nome, string icone)
@@ -915,14 +916,14 @@ namespace OPMColonias
             // categorias (como a coluna de filtros do VAB)
             // coluna de filtros como a do VAB: só ícones, nome ao passar o mouse
             GUILayout.BeginVertical(GUILayout.Width(44));
-            BotaoCategoria(-1, "Peças de base", "base");
-            BotaoCategoria(-2, "Todas", "all");
-            foreach (var c in Categorias) BotaoCategoria((int)c.Key, c.Value, c.Key.ToString());
+            BotaoCategoria(-1, Tx("PecasDeBase"), "base");
+            BotaoCategoria(-2, Tx("Todas"), "all");
+            foreach (var c in Categorias) BotaoCategoria((int)c.Key, Tx(c.Value), c.Key.ToString());
             GUILayout.EndVertical();
 
             GUILayout.BeginVertical();
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Buscar:", GUILayout.Width(55));
+            GUILayout.Label(Tx("Buscar"), GUILayout.Width(55));
             busca = GUILayout.TextField(busca);
             GUILayout.EndHorizontal();
             var itens = Catalogo().Where(a => (categoria == -2 || (categoria == -1 ? DeBase(a) : (int)a.category == categoria))
@@ -969,7 +970,7 @@ namespace OPMColonias
                 GUI.Box(new Rect(Event.current.mousePosition.x + 14, Event.current.mousePosition.y + 16, tam.x + 8, tam.y + 2), dica, est);
             }
             if (Event.current.type == EventType.Repaint) dica = null;
-            GUILayout.Label($"{itens.Count} peças. Clique numa peça e encaixe na base como no VAB.");
+            GUILayout.Label(Tx("CliquePeca", itens.Count));
             GUILayout.EndVertical();
 
             // ficha da peça (como a informação do VAB ao passar o mouse)
@@ -980,12 +981,12 @@ namespace OPMColonias
                 GUILayout.Label($"<b>{f.title}</b>");
                 GUILayout.Label(f.manufacturer);
                 var cf = new Obra { Custo = Custo(f), Avancado = MetaisRaros.ParteAvancada(f) };
-                GUILayout.Label($"Massa: {f.partPrefab.mass:F2} t\nCusto: {cf.TextoCusto()}\nTripulação: {f.partPrefab.CrewCapacity}"
-                    + (f.partPrefab.Resources.Count > 0 ? "\nRecursos: " + string.Join(", ", f.partPrefab.Resources.Cast<PartResource>().Select(x => x.info.displayName).Take(4)) : ""));
+                GUILayout.Label(Tx("Ficha", $"{f.partPrefab.mass:F2}", cf.TextoCusto(), f.partPrefab.CrewCapacity)
+                    + (f.partPrefab.Resources.Count > 0 ? "\n" + Tx("Recursos", string.Join(", ", f.partPrefab.Resources.Cast<PartResource>().Select(x => x.info.displayName).Take(4))) : ""));
                 var desc = f.description ?? "";
                 GUILayout.Label(desc.Length > 420 ? desc.Substring(0, 420) + "…" : desc, new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = true });
             }
-            else GUILayout.Label("Passe o mouse numa peça para ver a ficha.");
+            else GUILayout.Label(Tx("PasseMouse"));
             GUILayout.EndVertical();
             GUILayout.EndHorizontal();
             if (Event.current.type == EventType.Repaint) sobreAnterior = sobre ?? sobreAnterior;
@@ -997,11 +998,11 @@ namespace OPMColonias
         {
             if (!string.IsNullOrEmpty(m.Planta))
             {
-                GUILayout.Label("Seguindo: " + Path.GetFileNameWithoutExtension(m.Planta));
-                if (GUILayout.Button("Parar de seguir")) { m.Planta = ""; m.Fila.RemoveAll(o => { if (o.DaPlanta) m.Devolver(o); return o.DaPlanta; }); }
+                GUILayout.Label(Tx("Seguindo", Path.GetFileNameWithoutExtension(m.Planta)));
+                if (GUILayout.Button(Tx("PararSeguir"))) { m.Planta = ""; m.Fila.RemoveAll(o => { if (o.DaPlanta) m.Devolver(o); return o.DaPlanta; }); }
                 return;
             }
-            GUILayout.Label("Naves salvas no VAB/SPH. A planta precisa começar pela mesma peça da base (ex.: o Hub central).");
+            GUILayout.Label(Tx("PlantasDica"));
             rolagemPlantas = GUILayout.BeginScrollView(rolagemPlantas, GUILayout.Height(170));
             foreach (var f in PlantaBase.Arquivos())
             {

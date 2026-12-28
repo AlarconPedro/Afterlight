@@ -12,7 +12,8 @@ Cosmic Serenity (Anubis) and Starpunk Cluster (Agaea).
 It brings **no graphics mods**: bring your own visuals (EVE, Scatterer, Parallax…) for the full experience, or play
 with the features alone.
 
-> The in-game texts are mostly in Brazilian Portuguese for now.
+> In-game texts in **English** and **Brazilian Portuguese**: Afterlight follows the language of your KSP, and any other
+> language gets English. Translations are welcome: copy `GameData/OPMIntegracoes/Traducoes/en-us.cfg`.
 
 [![Sponsor](https://img.shields.io/badge/Sponsor-Afterlight-ea4aaa?logo=githubsponsors)](https://github.com/sponsors/AlarconPedro)
 Afterlight is free, and every feature stays free. If you enjoy the journey, you can
@@ -85,8 +86,8 @@ choice): EVE, Scatterer, Parallax, TUFX, Waterfall, ReStock and other visual mod
 
 ## Install
 **With CKAN, today:** Afterlight is waiting for approval in the CKAN index, so it does not show up in the search yet.
-Download [`Afterlight-1.25.7.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/Afterlight-1.25.7.ckan)
-and [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/AfterlightMultiplayer-9.0.1.ckan)
+Download [`Afterlight-1.26.0.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.26.0/Afterlight-1.26.0.ckan)
+and [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.26.0/AfterlightMultiplayer-9.0.1.ckan)
 (the co-op client), then in CKAN use File → Install from .ckan and select **both files at once**. Keep the recommended mods checked to get the whole pack (the four
 star systems, bases, colonies, parts, tools, TAC Life Support and the IVA set). If CKAN asks for a KSPBurst provider,
 pick **KSPBurst (KSPBurst Compiler)**: choosing KSPBurst-Lite there installs a version that is too old.
@@ -141,13 +142,13 @@ Mod), Kcalbeloh, Cosmic Serenity (Anubis) e Starpunk Cluster (Agaea).
   na mesma nave (IVA, andar por dentro, monitores, ciência), junta as colônias de todos os jogadores e soma fundos,
   ciência e reputação na carreira.
 - **Conforto**: minimapa dos corpos escaneados, IVA mais rápido (11–13 → 38–42 FPS numa estufa, sem diferença visual),
-  762 peças traduzidas para o português e um link discreto de apoio no menu principal.
+  762 peças traduzidas para o português, e textos do jogo em português ou inglês, conforme o idioma do seu KSP.
 
 **Não traz mods gráficos**: com eles a experiência é completa; sem eles, fica a funcionalidade.
 
 **Pelo CKAN, hoje:** o Afterlight aguarda aprovação no índice do CKAN e ainda não aparece na busca. Baixe o
-[`Afterlight-1.25.7.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/Afterlight-1.25.7.ckan)
-e o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.25.7/AfterlightMultiplayer-9.0.1.ckan)
+[`Afterlight-1.26.0.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.26.0/Afterlight-1.26.0.ckan)
+e o [`AfterlightMultiplayer-9.0.1.ckan`](https://github.com/AlarconPedro/Afterlight/releases/download/v1.26.0/AfterlightMultiplayer-9.0.1.ckan)
 (o cliente do multiplayer), vá no CKAN em Arquivo → Instalar de .ckan e selecione **os dois arquivos de uma vez**. Deixe marcados os mods recomendados para ter o pacote completo (os
 quatro sistemas, peças de bases e estações, ferramentas, TAC e IVA). Se o CKAN perguntar qual KSPBurst usar, escolha
 **KSPBurst (KSPBurst Compiler)**: o KSPBurst-Lite, nessa pergunta, instala uma versão antiga demais.

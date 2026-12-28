@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using KSP.UI.Screens;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -34,10 +35,9 @@ namespace OPMColonias
             yield return null;
             try
             {
-                var r = Migrar();
+                Migrar();
                 System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(marca));
-                System.IO.File.WriteAllText(marca, $"Ramo Colonização do OPM-KSP aplicado em {DateTime.Now:yyyy-MM-dd HH:mm}. {r}\n" +
-                    "Apagar este arquivo faz a compatibilidade rodar de novo na próxima vez que o save abrir.\n");
+                System.IO.File.WriteAllText(marca, Tx("ArvoreMarca", $"{DateTime.Now:yyyy-MM-dd HH:mm}") + "\n");
             }
             catch (Exception e) { Debug.LogError("[OPM Árvore] falha na compatibilidade: " + e); }
         }

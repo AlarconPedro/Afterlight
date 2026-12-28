@@ -2,6 +2,7 @@ using System;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -11,14 +12,14 @@ namespace OPMColonias
     /// </summary>
     public class OPMRecursosParams : GameParameters.CustomParameterNode
     {
-        public override string Title { get { return "Recursos"; } }
-        public override string DisplaySection { get { return "OPM-KSP"; } }
+        public override string Title { get { return Tx("DifRecursos"); } }
+        public override string DisplaySection { get { return "Afterlight"; } }
         public override string Section { get { return "OPM-KSP"; } }
         public override int SectionOrder { get { return 1; } }
         public override GameParameters.GameMode GameMode { get { return GameParameters.GameMode.CAREER | GameParameters.GameMode.SCIENCE; } }
         public override bool HasPresets { get { return true; } }
 
-        [GameParameters.CustomFloatParameterUI("Abundância do metal raro", toolTip = "Quanto minério de metal raro existe em relação ao padrão. Menos = bases mais difíceis.",
+        [GameParameters.CustomFloatParameterUI("#OPM_DifMetal", toolTip = "#OPM_DifMetalDica",
             minValue = 0.2f, maxValue = 2f, stepCount = 37, displayFormat = "P0", asPercentage = true)]
         public float metalRaro = 1f;
 

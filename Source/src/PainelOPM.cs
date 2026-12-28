@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using KSP.UI.Screens;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -87,7 +88,7 @@ namespace OPMColonias
         bool aberto;
         Rect janela = new Rect(120, 80, 1010, 620);
         int aba;
-        static readonly string[] Abas = { "Obras", "Minimapa", "Configurações" };
+        static string[] Abas { get { return new[] { Tx("Aba0"), Tx("Aba1"), Tx("Aba2") }; } }
         Vector2 rolBases, rolObras, rolCfg;
         Vessel baseSel; string idSel;
         List<Vessel> bases = new List<Vessel>();
@@ -137,15 +138,16 @@ namespace OPMColonias
         {
             if (!aberto) return;
             GUI.skin = HighLogic.Skin;
-            janela = GUILayout.Window(GetInstanceID(), janela, Desenhar, "OPM-KSP");
+            janela = GUILayout.Window(GetInstanceID(), janela, Desenhar, "Afterlight");
         }
 
         void Desenhar(int id)
         {
             GUILayout.BeginHorizontal();
-            for (int i = 0; i < Abas.Length; i++) if (GUILayout.Toggle(aba == i, Abas[i], "Button", GUILayout.Width(150))) aba = i;
+            var abas = Abas;
+            for (int i = 0; i < abas.Length; i++) if (GUILayout.Toggle(aba == i, abas[i], "Button", GUILayout.Width(150))) aba = i;
             GUILayout.FlexibleSpace();
-            if (GUILayout.Button("Fechar", GUILayout.Width(80))) { aberto = false; botao?.SetFalse(false); }
+            if (GUILayout.Button(Tx("Fechar"), GUILayout.Width(80))) { aberto = false; botao?.SetFalse(false); }
             GUILayout.EndHorizontal();
             try
             {
@@ -200,16 +202,16 @@ namespace OPMColonias
             GUILayout.BeginHorizontal();
             // bases (todas, em qualquer planeta)
             GUILayout.BeginVertical(GUILayout.Width(230));
-            GUILayout.Label("<b>Bases com oficina</b>");
+            GUILayout.Label("<b>" + Tx("BasesOficina") + "</b>");
             rolBases = GUILayout.BeginScrollView(rolBases, GUILayout.Height(520));
             foreach (var v in bases)
             {
                 var m = Modulo(v);
                 var fila = m != null ? m.Fila : FilaDoSave(v);
-                string txt = $"{v.vesselName}\n<size=11>{Corpo(v)} • {fila.Count} obra(s)</size>";
+                string txt = $"{v.vesselName}\n<size=11>{Corpo(v)} • {TxN("NObras", fila.Count)}</size>";
                 if (GUILayout.Toggle(baseSel == v, txt, "Button")) { if (baseSel != v) { baseSel = v; idSel = v.id.ToString(); simKerbals = -1; } }
             }
-            if (bases.Count == 0) GUILayout.Label("Nenhuma base com oficina (Hub central, Cúpula do Planetary Base, oficinas do EL).");
+            if (bases.Count == 0) GUILayout.Label(Tx("NenhumaBase"));
             GUILayout.EndScrollView();
             GUILayout.EndVertical();
 
@@ -233,21 +235,21 @@ namespace OPMColonias
             double precisaAv = fila.Sum(o => Math.Max(0, o.Custo - o.Feito) * o.PorUnidadeAv);
             int engenheiros = tripulacao.Count(k => k.trait == "Engineer");
 
-            GUILayout.Label($"<b>{v.vesselName}</b> — {Corpo(v)} ({(v.loaded ? "carregada" : "longe")})");
-            GUILayout.Label($"Kerbals: {tripulacao.Count} ({engenheiros} engenheiro{(engenheiros == 1 ? "" : "s")}) • livres: {livres} • RocketParts: {rp:F0} de {precisa:F0} necessárias"
-                + (rp + 1e-6 < precisa ? $" <color=orange>(faltam {precisa - rp:F0})</color>" : "")
-                + (precisaAv > 0 || spTem > 0 ? $"\nComponentes avançados: {spTem:F0} de {precisaAv:F0} necessários" + (spTem + 1e-6 < precisaAv ? $" <color=orange>(faltam {precisaAv - spTem:F0})</color>" : "") : ""));
-            if (!editavel) GUILayout.Label("<color=orange>Só leitura aqui. Para mudar, abra o painel no voo (qualquer nave).</color>");
+            GUILayout.Label($"<b>{v.vesselName}</b> — {Corpo(v)} ({Tx(v.loaded ? "Carregada" : "Longe")})");
+            GUILayout.Label(Tx("LinhaDetalhe", tripulacao.Count, TxN("Engenheiros", engenheiros), livres, $"{rp:F0}", $"{precisa:F0}")
+                + (rp + 1e-6 < precisa ? " <color=orange>" + Tx("Faltam", $"{precisa - rp:F0}") + "</color>" : "")
+                + (precisaAv > 0 || spTem > 0 ? "\n" + Tx("LinhaComp", $"{spTem:F0}", $"{precisaAv:F0}") + (spTem + 1e-6 < precisaAv ? " <color=orange>" + Tx("Faltam", $"{precisaAv - spTem:F0}") + "</color>" : "") : ""));
+            if (!editavel) GUILayout.Label("<color=orange>" + Tx("SoLeitura") + "</color>");
 
             // turno da base
             if (editavel)
             {
                 if (OPMObras.ComTAC) EscolherTurno(m, true);
-                else GUILayout.Label("Turno: contínuo (o ciclo de dia e noite só vale com o TAC Life Support ligado no save).");
+                else GUILayout.Label(Tx("TurnoContinuo"));
             }
 
             // obras
-            GUILayout.Label("<b>Obras</b>");
+            GUILayout.Label("<b>" + Tx("Aba0") + "</b>");
             rolObras = GUILayout.BeginScrollView(rolObras, GUILayout.Height(250));
             double[] fimReal = OPMObras.Simular(fila, prods);
             double fator = OPMObras.ComTAC && (m == null || !m.Turnos) ? 2 : 1;
@@ -256,32 +258,32 @@ namespace OPMColonias
                 var o = fila[i];
                 var av = PartLoader.getPartInfoByName(o.Peca);
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"{av?.title ?? o.Peca}{(o.DaPlanta ? " (planta)" : "")}\n<size=11>{100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}% • custo {o.TextoCusto()} • faltam {o.TextoCusto(true)} • termina em {Tempo(fimReal[i] * fator)}{(o.Estado.Length > 0 ? " • " + o.Estado : "")}</size>", GUILayout.Width(320));
+                GUILayout.Label($"{av?.title ?? o.Peca}{(o.DaPlanta ? " " + Tx("DaPlanta") : "")}\n<size=11>{Tx("LinhaObra", $"{100 * o.Feito / Math.Max(o.Custo, 1e-9):F0}", o.TextoCusto(), o.TextoCusto(true), Tempo(fimReal[i] * fator))}{(o.Estado.Length > 0 ? " • " + o.Estado : "")}</size>", GUILayout.Width(320));
                 GUI.enabled = editavel;
                 for (int p = 0; p < 3; p++)
-                    if (GUILayout.Toggle(o.Prioridade == p, Obra.NomesPrioridade[p], "Button", GUILayout.Width(52)) && o.Prioridade != p) { o.Prioridade = p; }
+                    if (GUILayout.Toggle(o.Prioridade == p, Obra.NomesPrioridade[p], "Button", GUILayout.Width(62)) && o.Prioridade != p) { o.Prioridade = p; }
                 if (GUILayout.Button("−", GUILayout.Width(24)) && editavel) m.PedirKerbal(o, -1);
                 GUILayout.Label($"{o.Kerbals}/{OPMObras.Limite(o)}{(o.Manual >= 0 ? "*" : "")}", GUILayout.Width(36));
                 if (GUILayout.Button("+", GUILayout.Width(24)) && editavel) { var e = m.PedirKerbal(o, +1); if (e != null) ScreenMessages.PostScreenMessage(e, 3f); }
-                if (o.Manual >= 0 && GUILayout.Button("auto", GUILayout.Width(44))) o.Manual = -1;
-                if (GUILayout.Button(o.Pausada ? "Retomar" : "Parar", GUILayout.Width(66))) o.Pausada = !o.Pausada;
+                if (o.Manual >= 0 && GUILayout.Button(Tx("Auto2"), GUILayout.Width(44))) o.Manual = -1;
+                if (GUILayout.Button(o.Pausada ? Tx("Retomar") : Tx("Parar"), GUILayout.Width(66))) o.Pausada = !o.Pausada;
                 GUI.enabled = true;
                 GUILayout.EndHorizontal();
             }
-            if (fila.Count == 0) GUILayout.Label("Nenhuma obra. Novas obras se escolhem na própria base: clique direito no Hub/Cúpula → \"Obras da base\".");
+            if (fila.Count == 0) GUILayout.Label(Tx("NenhumaObraDica"));
             GUILayout.EndScrollView();
 
             double totalReal = fimReal.Where(x => !double.IsInfinity(x)).DefaultIfEmpty(0).Max() * fator;
             bool algumaNunca = fila.Any(o => !o.Pausada && !o.Pronta) && fimReal.Any(double.IsInfinity);
-            GUILayout.Label($"<b>Total</b>: {fila.Sum(o => o.CustoRP):F0} RP" + (precisaAv > 0 ? $" + {fila.Sum(o => o.CustoAv):F0} comp. avançados" : "") + $" no total, falta gastar {precisa:F0} RP" + (precisaAv > 0 ? $" + {precisaAv:F0} comp." : "") + $" • tudo pronto em {(fila.Count == 0 ? "—" : Tempo(totalReal))}"
-                + (algumaNunca ? " <color=orange>(há obra parada ou sem kerbal)</color>" : "") + (fator > 1 ? " • contando só o turno (metade do dia)" : ""));
+            GUILayout.Label($"<b>{Tx("Total")}</b>: {fila.Sum(o => o.CustoRP):F0} RP" + (precisaAv > 0 ? " + " + Tx("CompAv", $"{fila.Sum(o => o.CustoAv):F0}") : "") + " " + Tx("TotalLinha", $"{precisa:F0} RP" + (precisaAv > 0 ? " + " + Tx("CompAv", $"{precisaAv:F0}") : "")) + " • " + Tx("ProntoEm", fila.Count == 0 ? "—" : Tempo(totalReal))
+                + (algumaNunca ? " <color=orange>" + Tx("AlgumaParada") + "</color>" : "") + (fator > 1 ? " • " + Tx("SoTurno") : ""));
 
             // simulador
             if (fila.Count > 0)
             {
                 if (simKerbals < 0) simKerbals = Math.Max(1, tripulacao.Count);
                 GUILayout.BeginHorizontal();
-                GUILayout.Label($"Simular com {simKerbals} kerbal{(simKerbals == 1 ? "" : "s")}:", GUILayout.Width(190));
+                GUILayout.Label(Tx("SimularCom", TxN("NKerbals", simKerbals)), GUILayout.Width(190));
                 simKerbals = Mathf.RoundToInt(GUILayout.HorizontalSlider(simKerbals, 1, Math.Max(12, tripulacao.Count * 2), GUILayout.Width(220)));
                 if (GUILayout.Button("−", GUILayout.Width(24))) simKerbals = Math.Max(1, simKerbals - 1);
                 if (GUILayout.Button("+", GUILayout.Width(24))) simKerbals++;
@@ -292,8 +294,8 @@ namespace OPMColonias
                 var copia = fila.Select(o => new Obra { Peca = o.Peca, Custo = o.Custo, Feito = o.Feito, Avancado = o.Avancado, Prioridade = o.Prioridade, Manual = -1, Pausada = o.Pausada }).ToList();
                 var fimSim = OPMObras.Simular(copia, simProds);
                 double totalSim = fimSim.Where(x => !double.IsInfinity(x)).DefaultIfEmpty(0).Max() * fator;
-                GUILayout.Label($"Com {simKerbals}: tudo pronto em {Tempo(totalSim)} (agora: {Tempo(totalReal)}) • mesmo material"
-                    + (simKerbals > tripulacao.Count ? " • os que faltam contam como engenheiro nível 0" : "")
+                GUILayout.Label(Tx("SimResultado", simKerbals, Tempo(totalSim), Tempo(totalReal))
+                    + (simKerbals > tripulacao.Count ? " • " + Tx("SimFaltam") : "")
                     + "\n<size=11>" + string.Join(" • ", fila.Select((o, i) => $"{PartLoader.getPartInfoByName(o.Peca)?.title ?? o.Peca}: {Tempo(fimSim[i] * fator)}").Take(8)) + "</size>");
             }
         }
@@ -302,9 +304,9 @@ namespace OPMColonias
         public static void EscolherTurno(OPMObras m, bool comPadrao = false)
         {
             GUILayout.BeginHorizontal();
-            GUILayout.Label("Turno:", GUILayout.Width(50));
+            GUILayout.Label(Tx("Turno"), GUILayout.Width(50));
             int atual = m.Turno, novo = atual;
-            if (comPadrao && GUILayout.Toggle(atual < 0, $"padrão ({ConfigConstrucao.NomesTurno[ConfigConstrucao.TurnoPadrao]})", "Button") && atual >= 0) novo = -1;
+            if (comPadrao && GUILayout.Toggle(atual < 0, Tx("Padrao", ConfigConstrucao.NomesTurno[ConfigConstrucao.TurnoPadrao]), "Button") && atual >= 0) novo = -1;
             for (int t = 0; t < 3; t++)
             {
                 bool marcado = comPadrao ? atual == t : m.TurnoEfetivo == t;
@@ -312,19 +314,19 @@ namespace OPMColonias
             }
             m.Turno = novo;
             GUILayout.EndHorizontal();
-            GUILayout.Label($"<size=11>Diurno: trabalham só com sol no local • noturno: só à noite • integral: revezam 24 h, com +{ConfigConstrucao.ConsumoExtraTurnos * 100:F0}% de comida, água, oxigênio e resíduos por kerbal trabalhando.</size>");
+            GUILayout.Label("<size=11>" + Tx("TurnosDica", $"{ConfigConstrucao.ConsumoExtraTurnos * 100:F0}") + "</size>");
         }
 
         // ------------------------------------------------------------------ minimapa
 
         void AbaMinimapa()
         {
-            GUILayout.Label("<b>Minimapa</b> (canto superior esquerdo do voo)");
+            GUILayout.Label("<b>" + Tx("Aba1") + "</b> " + Tx("MinimapaOnde"));
             bool b;
-            b = GUILayout.Toggle(Minimapa.Grade, " Grade de latitude e longitude"); if (b != Minimapa.Grade) Minimapa.Grade = b;
-            b = GUILayout.Toggle(Minimapa.Biomas, " Mostrar biomas no lugar do relevo"); if (b != Minimapa.Biomas) Minimapa.Biomas = b;
-            b = GUILayout.Toggle(Minimapa.Quadrado, " Estilo quadrado (desligado = redondo)"); if (b != Minimapa.Quadrado) Minimapa.Quadrado = b;
-            b = GUILayout.Toggle(Minimapa.ExigirEscaneamento, " Só em corpos já escaneados pelo satélite de levantamento (M700); Kerbin sempre liberado");
+            b = GUILayout.Toggle(Minimapa.Grade, " " + Tx("MmGrade")); if (b != Minimapa.Grade) Minimapa.Grade = b;
+            b = GUILayout.Toggle(Minimapa.Biomas, " " + Tx("MmBiomas")); if (b != Minimapa.Biomas) Minimapa.Biomas = b;
+            b = GUILayout.Toggle(Minimapa.Quadrado, " " + Tx("MmQuadrado")); if (b != Minimapa.Quadrado) Minimapa.Quadrado = b;
+            b = GUILayout.Toggle(Minimapa.ExigirEscaneamento, " " + Tx("MmEscaneado"));
             if (b != Minimapa.ExigirEscaneamento) { Minimapa.ExigirEscaneamento = b; Ajustes.Gravar("OPM_MINIMAPA", "exigirEscaneamento", b); }
         }
 
@@ -358,61 +360,61 @@ namespace OPMColonias
         {
             rolCfg = GUILayout.BeginScrollView(rolCfg, GUILayout.Height(560));
             const string C = "OPM_CONSTRUCAO";
-            GUILayout.Label("<b>Obras da base</b> (valem para todas as bases; o turno de cada base se escolhe na aba Obras)");
+            GUILayout.Label("<b>" + Tx("ObrasDaBase") + "</b> " + Tx("CfgObras"));
             double d;
-            d = Deslizar("Ritmo: toneladas por hora por engenheiro nível 0", ConfigConstrucao.ToneladasPorHora, 0.05, 2, "{0:F2} t/h");
+            d = Deslizar(Tx("CfgRitmo"), ConfigConstrucao.ToneladasPorHora, 0.05, 2, "{0:F2} t/h");
             if (d != ConfigConstrucao.ToneladasPorHora) { ConfigConstrucao.ToneladasPorHora = d; Ajustes.Gravar(C, "toneladasPorHora", d); }
-            d = Deslizar("Bônus por nível de engenheiro", ConfigConstrucao.BonusPorNivel, 0, 1, "+{0:P0}");
+            d = Deslizar(Tx("CfgBonus"), ConfigConstrucao.BonusPorNivel, 0, 1, "+{0:P0}");
             if (d != ConfigConstrucao.BonusPorNivel) { ConfigConstrucao.BonusPorNivel = d; Ajustes.Gravar(C, "bonusPorNivel", d); }
-            d = Deslizar("Quem não é engenheiro rende", ConfigConstrucao.Ajudante, 0, 1, "{0:P0} de um engenheiro");
+            d = Deslizar(Tx("CfgAjudante"), ConfigConstrucao.Ajudante, 0, 1, Tx("DeUmEngenheiro", "{0:P0}"));
             if (d != ConfigConstrucao.Ajudante) { ConfigConstrucao.Ajudante = d; Ajustes.Gravar(C, "ajudante", d); }
-            d = Deslizar("Turno integral: suporte à vida extra por kerbal", ConfigConstrucao.ConsumoExtraTurnos, 0, 2, "+{0:P0}");
+            d = Deslizar(Tx("CfgExtra"), ConfigConstrucao.ConsumoExtraTurnos, 0, 2, "+{0:P0}");
             if (d != ConfigConstrucao.ConsumoExtraTurnos) { ConfigConstrucao.ConsumoExtraTurnos = d; Ajustes.Gravar(C, "consumoExtraTurnos", d); }
-            int t = Opcoes("Turno padrão das bases", ConfigConstrucao.TurnoPadrao, ConfigConstrucao.NomesTurno);
+            int t = Opcoes(Tx("CfgTurno"), ConfigConstrucao.TurnoPadrao, ConfigConstrucao.NomesTurno);
             if (t != ConfigConstrucao.TurnoPadrao) { ConfigConstrucao.TurnoPadrao = t; Ajustes.Gravar(C, "turnoPadrao", t); }
-            int p = Opcoes("Prioridade de obras novas", ConfigConstrucao.PrioridadePadrao, Obra.NomesPrioridade);
+            int p = Opcoes(Tx("CfgPrio"), ConfigConstrucao.PrioridadePadrao, Obra.NomesPrioridade);
             if (p != ConfigConstrucao.PrioridadePadrao) { ConfigConstrucao.PrioridadePadrao = p; Ajustes.Gravar(C, "prioridadePadrao", p); }
             bool b;
-            b = Chave("Kerbals trabalhando em volta das obras", ConfigConstrucao.Bonecos);
+            b = Chave(Tx("CfgBonecos"), ConfigConstrucao.Bonecos);
             if (b != ConfigConstrucao.Bonecos) { ConfigConstrucao.Bonecos = b; Ajustes.Gravar(C, "bonecos", b); }
-            b = Chave("Sons de obra", ConfigConstrucao.Sons);
+            b = Chave(Tx("CfgSons"), ConfigConstrucao.Sons);
             if (b != ConfigConstrucao.Sons) { ConfigConstrucao.Sons = b; Ajustes.Gravar(C, "sons", b); }
-            b = Chave("Juntar obras vizinhas alinhadas num canteiro só", ConfigConstrucao.UnirCanteiros);
+            b = Chave(Tx("CfgUnir"), ConfigConstrucao.UnirCanteiros);
             if (b != ConfigConstrucao.UnirCanteiros) { ConfigConstrucao.UnirCanteiros = b; Ajustes.Gravar(C, "unirCanteiros", b); Canteiros.Refazer(); }
 
             GUILayout.Space(8);
-            GUILayout.Label("<b>Colônias</b> (Kerbal Colonies com TAC Life Support)");
-            b = Chave("Colono morre depois do tempo máximo sem comida, água ou oxigênio", Config.Mortes);
+            GUILayout.Label("<b>" + Tx("Colonias") + "</b> " + Tx("CfgColonias"));
+            b = Chave(Tx("CfgMortes"), Config.Mortes);
             if (b != Config.Mortes) { Config.Mortes = b; Ajustes.Gravar("OPM_COLONIAS", "mortes", b); }
-            d = Deslizar("Consumo de suporte à vida dos colonos", Config.MultiplicadorConsumo, 0.1, 3, "{0:F2}x");
+            d = Deslizar(Tx("CfgConsumo"), Config.MultiplicadorConsumo, 0.1, 3, "{0:F2}x");
             if (d != Config.MultiplicadorConsumo) { Config.MultiplicadorConsumo = d; Ajustes.Gravar("OPM_COLONIAS", "multiplicadorConsumo", d); }
 
             GUILayout.Space(8);
-            GUILayout.Label("<b>Desempenho</b> (não muda o visual: só deixa de desenhar o que não aparece)");
+            GUILayout.Label("<b>" + Tx("Desempenho") + "</b> " + Tx("CfgDesempenho"));
             const string K = "OPM_CULLING";
-            b = Chave("IVA: desliga o mundo lá fora quando nenhuma janela está na tela", Culling.MundoPelaJanela);
+            b = Chave(Tx("CfgIva1"), Culling.MundoPelaJanela);
             if (b != Culling.MundoPelaJanela) { Culling.MundoPelaJanela = b; Ajustes.Gravar(K, "mundoPelaJanela", b); }
-            b = Chave("IVA: desenha o mundo só no retângulo das janelas", Culling.RecortarJanela);
+            b = Chave(Tx("CfgIva2"), Culling.RecortarJanela);
             if (b != Culling.RecortarJanela) { Culling.RecortarJanela = b; Ajustes.Gravar(K, "recortarJanela", b); }
-            b = Chave("IVA: esconde interiores atrás de escotilha fechada", Culling.InterioresPorEscotilha);
+            b = Chave(Tx("CfgIva3"), Culling.InterioresPorEscotilha);
             if (b != Culling.InterioresPorEscotilha) { Culling.InterioresPorEscotilha = b; Ajustes.Gravar(K, "interioresPorEscotilha", b); }
-            b = Chave("IVA: pela escotilha aberta, só o que aparece pelo vão (portais)", Culling.Portais);
+            b = Chave(Tx("CfgIva4"), Culling.Portais);
             if (b != Culling.Portais) { Culling.Portais = b; Ajustes.Gravar(K, "portais", b); }
-            b = Chave("Vsync desligado com limite de FPS (evita travar em 30/20/15 FPS)", Culling.VsyncDesligado);
+            b = Chave(Tx("CfgVsync"), Culling.VsyncDesligado);
             if (b != Culling.VsyncDesligado) { Culling.VsyncDesligado = b; Ajustes.Gravar(K, "vsyncDesligado", b); }
-            d = Deslizar("Limite de FPS", Culling.LimiteFps, 30, 240, "{0:F0} FPS");
+            d = Deslizar(Tx("CfgFps"), Culling.LimiteFps, 30, 240, "{0:F0} FPS");
             if ((int)d != Culling.LimiteFps) { Culling.LimiteFps = (int)Math.Round(d); Ajustes.Gravar(K, "limiteFps", Culling.LimiteFps); }
-            b = Chave("Telas do MAS só desenham no IVA (vale na próxima cena)", Ajustes.Ler("OPM_DESPERDICIO", "telasMAS", "true") != "false");
+            b = Chave(Tx("CfgMas"), Ajustes.Ler("OPM_DESPERDICIO", "telasMAS", "true") != "false");
             if (b != (Ajustes.Ler("OPM_DESPERDICIO", "telasMAS", "true") != "false")) Ajustes.Gravar("OPM_DESPERDICIO", "telasMAS", b);
-            b = Chave("Retratos dos kerbals só quando aparecem (vale na próxima cena)", Ajustes.Ler("OPM_DESPERDICIO", "retratos", "true") != "false");
+            b = Chave(Tx("CfgRetratos"), Ajustes.Ler("OPM_DESPERDICIO", "retratos", "true") != "false");
             if (b != (Ajustes.Ler("OPM_DESPERDICIO", "retratos", "true") != "false")) Ajustes.Gravar("OPM_DESPERDICIO", "retratos", b);
-            b = Chave("Tira o brilho de estrelas distantes no Scatterer (vale ao reiniciar)", Ajustes.Ler("OPM_SCATTERER", "cortarBrilhosDistantes", "true") != "false");
+            b = Chave(Tx("CfgBrilhos"), Ajustes.Ler("OPM_SCATTERER", "cortarBrilhosDistantes", "true") != "false");
             if (b != (Ajustes.Ler("OPM_SCATTERER", "cortarBrilhosDistantes", "true") != "false")) Ajustes.Gravar("OPM_SCATTERER", "cortarBrilhosDistantes", b);
 
             GUILayout.Space(8);
-            GUILayout.Label("<size=11>Calor dos sistemas (SystemHeat): ligue ou desligue em Editar save, no menu principal.</size>");
-            if (Ajustes.TemAjustes && GUILayout.Button("Voltar tudo ao padrão do pacote (vale ao reiniciar o jogo)", GUILayout.Width(420)))
-            { Ajustes.Restaurar(); ScreenMessages.PostScreenMessage("Ajustes do painel apagados: reinicie o jogo.", 5f); }
+            GUILayout.Label("<size=11>" + Tx("CfgCalor") + "</size>");
+            if (Ajustes.TemAjustes && GUILayout.Button(Tx("CfgPadrao"), GUILayout.Width(420)))
+            { Ajustes.Restaurar(); ScreenMessages.PostScreenMessage(Tx("CfgApagado"), 5f); }
             GUILayout.EndScrollView();
         }
     }

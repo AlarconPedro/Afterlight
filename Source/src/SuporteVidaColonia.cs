@@ -5,6 +5,7 @@ using KerbalColonies;
 using KerbalColonies.colonyFacilities;
 using KerbalColonies.ResourceManagment;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -290,9 +291,9 @@ namespace OPMColonias
         {
             var colonos = Colonos();
             if (colonos.Count == 0) return;
-            Checar("semOxygen", Taxas.MaxSemOxygen, "oxigênio", colonos, agora);
-            Checar("semWater", Taxas.MaxSemWater, "água", colonos, agora);
-            Checar("semFood", Taxas.MaxSemFood, "comida", colonos, agora);
+            Checar("semOxygen", Taxas.MaxSemOxygen, Tx("oxigenio"), colonos, agora);
+            Checar("semWater", Taxas.MaxSemWater, Tx("agua"), colonos, agora);
+            Checar("semFood", Taxas.MaxSemFood, Tx("comida"), colonos, agora);
         }
 
         void Checar(string chave, double limite, string nome, List<ProtoCrewMember> colonos, double agora)
@@ -305,7 +306,7 @@ namespace OPMColonias
                 ultimoAviso = Time.realtimeSinceStartup;
                 double resta = Math.Max(0, limite - sem);
                 ScreenMessages.PostScreenMessage(
-                    $"<color=orange>{colonia.DisplayName}: falta {nome}! {colonos.Count} colono(s) em risco. Tempo restante: {KSPUtil.PrintTimeCompact(resta, false)}</color>",
+                    "<color=orange>" + Tx("EmRisco", colonia.DisplayName, nome, colonos.Count, KSPUtil.PrintTimeCompact(resta, false)) + "</color>",
                     8f, ScreenMessageStyle.UPPER_CENTER);
             }
 
@@ -314,7 +315,7 @@ namespace OPMColonias
                 // Opção "hibernar" do TAC: ninguém morre, os colonos só ficam parados até o recurso voltar.
                 Gravar(chave, limite);
                 if (Time.realtimeSinceStartup - ultimoAviso > 30)
-                    ScreenMessages.PostScreenMessage($"<color=orange>{colonia.DisplayName}: colonos hibernando por falta de {nome}.</color>", 8f, ScreenMessageStyle.UPPER_CENTER);
+                    ScreenMessages.PostScreenMessage("<color=orange>" + Tx("Hibernando", colonia.DisplayName, nome) + "</color>", 8f, ScreenMessageStyle.UPPER_CENTER);
                 return;
             }
 
@@ -326,7 +327,7 @@ namespace OPMColonias
                 colonos.Remove(vitima);
                 Gravar(chave, limite * 0.9); // o próximo resiste mais 10% do limite se a falta continuar
                 ScreenMessages.PostScreenMessage(
-                    $"<color=red>{colonia.DisplayName}: {vitima.name} morreu por falta de {nome}.</color>", 12f, ScreenMessageStyle.UPPER_CENTER);
+                    "<color=red>" + Tx("Morreu", colonia.DisplayName, vitima.name, nome) + "</color>", 12f, ScreenMessageStyle.UPPER_CENTER);
                 Debug.Log($"[OPMColonias] {vitima.name} morreu por falta de {nome} em {colonia.Name}.");
             }
         }

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using FinePrint;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -102,7 +103,7 @@ namespace OPMColonias
                 if (d && !disponivel)
                 {
                     aberto = true; sujo = true;
-                    ScreenMessages.PostScreenMessage($"Mapa de {corpo.displayName.LocalizeRemoveGender()} disponível no canto superior esquerdo.", 5f, ScreenMessageStyle.UPPER_CENTER);
+                    ScreenMessages.PostScreenMessage(Tx("MapaDisponivel", corpo.displayName.LocalizeRemoveGender()), 5f, ScreenMessageStyle.UPPER_CENTER);
                 }
                 disponivel = d;
             }
@@ -131,7 +132,7 @@ namespace OPMColonias
 
             if (!aberto)
             {
-                if (GUI.Button(new Rect(area.x, area.y, 70, 26), "Mapa")) { aberto = true; seguir = true; proxRender = 0; }
+                if (GUI.Button(new Rect(area.x, area.y, 70, 26), Tx("Mapa"))) { aberto = true; seguir = true; proxRender = 0; }
                 return;
             }
 
@@ -158,12 +159,12 @@ namespace OPMColonias
             // Barra de controles
             float y = area.yMax + 4, x = area.x;
             var b = GUI.skin.button;
-            bool s = GUI.Toggle(new Rect(x, y, 44, 24), seguir, "Nave", b); x += 46;
+            bool s = GUI.Toggle(new Rect(x, y, 44, 24), seguir, Tx("Nave"), b); x += 46;
             if (s != seguir) { seguir = s; proxRender = 0; }
             if (GUI.Button(new Rect(x, y, 24, 24), "+")) { zoom = Mathf.Min(zoom * 1.5f, 16f); sujo = true; } x += 26;
             if (GUI.Button(new Rect(x, y, 24, 24), "-")) { zoom = Mathf.Max(zoom / 1.5f, 1f); sujo = true; } x += 26;
-            bool g = GUI.Toggle(new Rect(x, y, 48, 24), grade, "Grade", b); x += 50;
-            bool bi = GUI.Toggle(new Rect(x, y, 48, 24), biomas, "Bioma", b); x += 50;
+            bool g = GUI.Toggle(new Rect(x, y, 48, 24), grade, Tx("Grade"), b); x += 50;
+            bool bi = GUI.Toggle(new Rect(x, y, 48, 24), biomas, Tx("Bioma"), b); x += 50;
             if (g != grade || bi != biomas) { grade = g; biomas = bi; sujo = true; SalvarPrefs(); }
             // Ponto escolhido
             if (temSel)
@@ -171,13 +172,13 @@ namespace OPMColonias
                 var caixa = new Rect(area.x, y + 28, Tam, 92);
                 GUI.Box(caixa, "");
                 var info = new GUIStyle(GUI.skin.label) { fontSize = 11, wordWrap = false };
-                GUI.Label(new Rect(caixa.x + 6, caixa.y + 2, Tam - 12, 18), $"{Grau(selLat, "N", "S")}   {Grau(selLon, "L", "O")}", info);
-                GUI.Label(new Rect(caixa.x + 6, caixa.y + 18, Tam - 12, 18), "Bioma: " + NomeBioma(corpo, selLat, selLon), info);
+                GUI.Label(new Rect(caixa.x + 6, caixa.y + 2, Tam - 12, 18), $"{Grau(selLat, "N", "S")}   {Grau(selLon, Tx("Leste"), Tx("Oeste"))}", info);
+                GUI.Label(new Rect(caixa.x + 6, caixa.y + 18, Tam - 12, 18), Tx("BiomaX", NomeBioma(corpo, selLat, selLon)), info);
                 var v = FlightGlobals.ActiveVessel;
                 if (v != null && v.mainBody == corpo)
-                    GUI.Label(new Rect(caixa.x + 6, caixa.y + 34, Tam - 12, 18), $"Distância da nave: {DistanciaKm(corpo, v.latitude, v.longitude, selLat, selLon):N1} km", info);
-                if (GUI.Button(new Rect(caixa.x + 6, caixa.y + 60, 110, 26), "Marcar alvo")) MarcarAlvo();
-                if (AlvosOpm().Any() && GUI.Button(new Rect(caixa.x + 120, caixa.y + 60, 94, 26), "Limpar alvos"))
+                    GUI.Label(new Rect(caixa.x + 6, caixa.y + 34, Tam - 12, 18), Tx("Distancia", $"{DistanciaKm(corpo, v.latitude, v.longitude, selLat, selLon):N1}"), info);
+                if (GUI.Button(new Rect(caixa.x + 6, caixa.y + 60, 110, 26), Tx("MarcarAlvo"))) MarcarAlvo();
+                if (AlvosOpm().Any() && GUI.Button(new Rect(caixa.x + 120, caixa.y + 60, 94, 26), Tx("LimparAlvos")))
                     foreach (var wp in AlvosOpm().ToList()) ScenarioCustomWaypoints.RemoveWaypoint(wp);
             }
         }
@@ -271,7 +272,7 @@ namespace OPMColonias
             if (tela == null) { tela = new Texture2D(Tam, Tam, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp }; buf = new Color32[Tam * Tam]; }
 
             Mapa mapa = biomas ? MapaBiomas(corpo) : (MapaCor(corpo) ?? MapaBiomas(corpo));
-            aviso = mapa == null ? "sem textura" : (!biomas && !cacheCor.ContainsKey(corpo.name) ? "textura indisponível: biomas" : null);
+            aviso = mapa == null ? Tx("SemTextura") : (!biomas && !cacheCor.ContainsKey(corpo.name) ? Tx("SemTextura2") : null);
 
             // Direção do sol (a estrela que este corpo orbita) no mesmo sistema de coordenadas do globo
             bool temSol = false; double sx = 0, sy = 0, sz = 0;
@@ -414,7 +415,7 @@ namespace OPMColonias
             return lista.Where(w => w != null && w.celestialName == corpo.name && w.isOnSurface);
         }
 
-        IEnumerable<Waypoint> AlvosOpm() => WaypointsDoCorpo().Where(w => w.isCustom && w.name != null && w.name.StartsWith("Alvo "));
+        IEnumerable<Waypoint> AlvosOpm() => WaypointsDoCorpo().Where(w => w.isCustom && w.name != null && (w.name.StartsWith("Alvo ") || w.name.StartsWith("Target ") || w.name.StartsWith(Tx("Alvo") + " ")));   // saves podem ter sido marcados em outro idioma
 
         // ------------------------------------------------------------------ alvo (waypoint nativo)
 
@@ -422,14 +423,14 @@ namespace OPMColonias
         {
             int n = 1;
             var nomes = new HashSet<string>((WaypointManager.Instance()?.Waypoints ?? new List<Waypoint>()).Select(w => w.name));
-            while (nomes.Contains("Alvo " + n)) n++;
+            while (nomes.Contains(Tx("Alvo") + " " + n)) n++;
 
             double alt = 0;
             try { alt = Math.Max(0, corpo.TerrainAltitude(selLat, selLon, true)); } catch { }
 
             var wp = new Waypoint
             {
-                name = "Alvo " + n,
+                name = Tx("Alvo") + " " + n,
                 celestialName = corpo.name,
                 latitude = selLat,
                 longitude = selLon,
@@ -444,7 +445,7 @@ namespace OPMColonias
                 nav.Setup(wp);
                 nav.Activate();
             }
-            ScreenMessages.PostScreenMessage($"Alvo marcado: {wp.name} em {corpo.displayName.LocalizeRemoveGender()}", 4f, ScreenMessageStyle.UPPER_CENTER);
+            ScreenMessages.PostScreenMessage(Tx("AlvoMarcado", wp.name, corpo.displayName.LocalizeRemoveGender()), 4f, ScreenMessageStyle.UPPER_CENTER);
             temSel = false;
         }
 

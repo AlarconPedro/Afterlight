@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using static OPMColonias.Txt;
 
 namespace OPMColonias
 {
@@ -389,7 +390,7 @@ namespace OPMColonias
             if (HighLogic.LoadedSceneIsEditor && pedidos.Count > 0 && Time.realtimeSinceStartup >= proximoAviso)
             {
                 proximoAviso = Time.realtimeSinceStartup + 1f;
-                ScreenMessages.PostScreenMessage($"Carregando texturas das peças: {pedidos.Count}", 1.1f, ScreenMessageStyle.LOWER_CENTER);
+                ScreenMessages.PostScreenMessage(Tx("CarregandoTex", pedidos.Count), 1.1f, ScreenMessageStyle.LOWER_CENTER);
             }
         }
 
